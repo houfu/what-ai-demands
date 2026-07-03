@@ -1,0 +1,3293 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What AI Demands of Compliance Professionals</title>
+
+    <!-- Reveal.js core CSS -->
+    <link rel="stylesheet" href="vendor/reveal/dist/reveal.css">
+    <link rel="stylesheet" href="vendor/reveal/dist/theme/black.css" id="theme">
+
+    <style>
+        /* ============================================
+           @font-face — Concourse OT family
+           ============================================ */
+        @font-face {
+            font-family: 'Concourse';
+            src: url('assets/Concourse OT 2 Thin.woff2') format('woff2');
+            font-weight: 200;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Concourse';
+            src: url('assets/Concourse OT 2 Thin Italic.woff2') format('woff2');
+            font-weight: 200;
+            font-style: italic;
+        }
+        @font-face {
+            font-family: 'Concourse';
+            src: url('assets/Concourse OT 3 Book.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Concourse';
+            src: url('assets/Concourse OT 3 Book Italic.woff2') format('woff2');
+            font-weight: 400;
+            font-style: italic;
+        }
+        @font-face {
+            font-family: 'Concourse';
+            src: url('assets/Concourse OT 4 Medium.woff2') format('woff2');
+            font-weight: 500;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Concourse';
+            src: url('assets/Concourse OT 4 Medium Italic.woff2') format('woff2');
+            font-weight: 500;
+            font-style: italic;
+        }
+        @font-face {
+            font-family: 'Concourse';
+            src: url('assets/Concourse OT 6 Semibold.woff2') format('woff2');
+            font-weight: 600;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Concourse';
+            src: url('assets/Concourse OT 6 Semibold Italic.woff2') format('woff2');
+            font-weight: 600;
+            font-style: italic;
+        }
+        @font-face {
+            font-family: 'Concourse';
+            src: url('assets/Concourse OT 7 Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Concourse';
+            src: url('assets/Concourse OT 7 Bold Italic.woff2') format('woff2');
+            font-weight: 700;
+            font-style: italic;
+        }
+        @font-face {
+            font-family: 'Concourse';
+            src: url('assets/Concourse OT 8 Black.woff2') format('woff2');
+            font-weight: 900;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Concourse';
+            src: url('assets/Concourse OT 8 Black Italic.woff2') format('woff2');
+            font-weight: 900;
+            font-style: italic;
+        }
+
+        /* ============================================
+           COLOR PALETTE — matching Canva deck
+           Deep purple/indigo + gold accents
+           ============================================ */
+        :root {
+            --bg-deep:        #1a0a2e;
+            --bg-mid:         #2d1b4e;
+            --bg-gradient:    linear-gradient(135deg, #1a0a2e 0%, #2d1b4e 50%, #1a1a3e 100%);
+            --text-primary:   #f0e6ff;
+            --text-secondary: #b8a0d4;
+            --accent-gold:    #f0c040;
+            --accent-warm:    #e8a838;
+            --highlight:      #ffd866;
+            --danger:         #ff6b6b;
+            --subtle:         #6b5b8a;
+        }
+
+        /* ============================================
+           GLOBAL OVERRIDES
+           ============================================ */
+        .reveal-viewport {
+            background: var(--bg-deep);
+            background-image: var(--bg-gradient);
+        }
+
+        .reveal {
+            /* Concourse with fallback chain */
+            font-family: 'Concourse', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: var(--text-primary);
+        }
+
+        .reveal .slides section {
+            text-align: left;
+        }
+
+        /* ============================================
+           TYPOGRAPHY
+           ============================================ */
+        .reveal h1, .reveal h2, .reveal h3 {
+            font-family: 'Concourse', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: var(--text-primary);
+            text-transform: none;
+            font-weight: bold;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .reveal h1 {
+            font-size: 2.8em;
+        }
+
+        .reveal h2 {
+            font-size: 2.2em;
+        }
+
+        .reveal h3 {
+            font-size: 1.6em;
+            color: var(--text-secondary);
+        }
+
+        .reveal p {
+            font-size: 1.2em;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+
+        /* ============================================
+           SLIDE TYPES
+           ============================================ */
+
+        /* STATEMENT — big bold text, one idea */
+        .slide-statement h2 {
+            font-size: 3em;
+            text-align: center;
+            color: var(--text-primary);
+            margin: 0;
+            padding: 0 0.5em;
+        }
+
+        .slide-statement p {
+            text-align: center;
+        }
+
+        .slide-statement .accent {
+            color: var(--accent-gold);
+        }
+
+        /* TITLE — opening/closing slides */
+        .slide-title h1 {
+            font-size: 2.4em;
+            text-align: center;
+            margin-bottom: 0.3em;
+        }
+
+        .slide-title p {
+            text-align: center;
+            font-size: 1.1em;
+            color: var(--text-secondary);
+        }
+
+        .slide-title .subtitle {
+            color: var(--accent-gold);
+            font-size: 1.3em;
+        }
+
+        /*  IMAGE with overlay — uses data-background-image for full-bleed.
+            Uses r-stretch spacer to push overlay to the bottom. */
+        .slide-image-overlay .overlay {
+            background: rgba(26, 10, 46, 0.85);
+            padding: 0.5em 1em;
+            border-radius: 6px;
+            text-align: left;
+            width: 100%;
+        }
+
+        .slide-image-overlay .overlay h2 {
+            font-size: 2.4em;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .slide-image-overlay .overlay p {
+            font-size: 1.1em;
+            color: var(--text-secondary);
+            margin: 0.2em 0 0 0;
+        }
+
+        /* FRAMEWORK — two pillars with big stars */
+        .slide-framework {
+            text-align: center !important;
+        }
+
+        .slide-framework .framework-content {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 2em;
+            padding-top: 1em;
+        }
+
+        .slide-framework .pillar {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .slide-framework .pillar h3 {
+            color: var(--text-primary);
+            font-size: 2.2em;
+            font-weight: 900;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        /* EXERCISE — audience participation prompts */
+        .slide-exercise {
+            text-align: center;
+        }
+
+        .slide-exercise h2 {
+            color: var(--accent-warm);
+            font-size: 2.4em;
+            margin-bottom: 0.5em;
+        }
+
+        .slide-exercise p {
+            font-size: 1.4em;
+            color: var(--text-primary);
+        }
+
+        /* TRANSITION — act breaks, single word/phrase */
+        .slide-transition {
+            text-align: center;
+        }
+
+        .slide-transition h1 {
+            font-size: 3.5em;
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        .slide-transition p {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+        }
+
+        /* ============================================
+           UTILITY
+           ============================================ */
+        /* OPTIONS — same size as statement h2 but lighter weight, italic */
+        .slide-statement .option {
+            font-size: 2.2em;
+            font-weight: 400;
+            font-style: italic;
+            color: var(--text-secondary);
+            text-align: center;
+            margin: 0.15em 0;
+            line-height: 1.2;
+        }
+
+        .gold { color: var(--accent-gold); }
+        .warm { color: var(--accent-warm); }
+        .danger { color: var(--danger); }
+        .dim { color: var(--subtle); }
+        .big { font-size: 1.5em; }
+        .small { font-size: 0.8em; }
+        .centered { text-align: center; }
+
+        /* Branding bar — bottom of select slides */
+        .brand-bar {
+            position: absolute;
+            bottom: 2em;
+            right: 2em;
+            font-size: 0.7em;
+            color: var(--subtle);
+        }
+
+        .brand-bar a {
+            color: var(--subtle);
+            text-decoration: none;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- ==========================================
+                 COLUMN 1: TITLE
+                 ========================================== -->
+            <section class="slide-title">
+                <h1>What AI Demands of<br>Compliance Professionals</h1>
+                <p class="subtitle">The Discussion We're Not Having</p>
+                <p>Ang Hou Fu</p>
+                <p class="small dim">SCCE Singapore 2026</p>
+            </section>
+
+            <!-- ==========================================
+                 COLUMN 2: OPENING SEQUENCE
+                 Audience question → Speaker intro → Framework → Mata v. Avianca
+                 ========================================== -->
+            <section>
+
+                <!-- Opening: skip the formalities -->
+                <section class="slide-statement">
+                    <h2>We're skipping the table of contents.</h2>
+                    <aside class="notes">
+                        "Usually these things start with a table of contents etc,
+                        but we're going right off the bat to some audience interaction.
+                        We're having a discussion!"
+                    </aside>
+                </section>
+
+                <!-- Audience question -->
+                <section class="slide-statement">
+                    <h2>What was your <span class="accent">first time</span> with AI?</h2>
+                    <aside class="notes">
+                        "It's like a date." Sequential show of hands.
+                    </aside>
+                </section>
+
+                <!-- Group A: ChatGPT era -->
+                <section class="slide-statement">
+                    <h2>Did you discover AI when <span class="accent">ChatGPT</span> came out?</h2>
+                    <aside class="notes">
+                        Show of hands. "When you found out there's this chatbot where you
+                        can say anything to it and it'd respond. Then you'd likely find
+                        these chatbots promising for the first few days... and then it
+                        gets disappointing."
+                    </aside>
+                </section>
+
+                <!-- ChatGPT screenshot -->
+                <section data-background-image="assets/chatgpt-jan9.png" data-background-size="contain" data-background-color="#000">
+                    <aside class="notes">
+                        Remember this? The early ChatGPT interface.
+                        This is what the first date looked like for a lot of people.
+                    </aside>
+                </section>
+
+                <!-- Group B: AI everywhere era -->
+                <section class="slide-statement">
+                    <h2>Or when <span class="accent">everything</span> became AI?</h2>
+                    <aside class="notes">
+                        Show of hands. The courses, the guides, the applications —
+                        Harvey, CoCounsel — when everything started calling itself AI.
+                        Even mattresses. You said to yourself, man, this is real.
+                        I gotta implement some solutions and learn some stuff.
+                        Like maybe a prompt formula.
+                        You're coming in when the technology is maturing,
+                        but let's not forget — we've only had a few years.
+                    </aside>
+                </section>
+
+                <!-- Singapore NAIIP — government pushing AI for everyone -->
+                <section data-background-image="assets/sg-naiip-infographic.png" data-background-size="contain" data-background-color="#fff">
+                    <aside class="notes">
+                        The Singapore government.
+                        NAIIP — National AI Impact Programme, announced March 2026.
+                        10,000 enterprises. 100,000 workers to become "AI Bilingual."
+                        MOM and MOE running their own parallel programmes.
+                        This is the government saying: everyone. Not just the tech sector.
+                        Not just big companies. Everyone.
+                    </aside>
+                </section>
+
+                <!-- Dr Vivian Balakrishnan — Singapore Minister for Foreign Affairs, AI Engineer Singapore -->
+                <section data-background-image="assets/sg-vivian-second-brain.png" data-background-size="contain" data-background-color="#111">
+                    <aside class="notes">
+                        And then there's this.
+                        Dr Vivian Balakrishnan. Singapore's Minister for Foreign Affairs.
+                        Speaking at AI Engineer Singapore.
+                        He built a personal knowledge system — "a second brain for a diplomat."
+                        RAG pipeline. Local embeddings. WhatsApp integration. Running on a Raspberry Pi 5.
+                        Built on the Claude Agent SDK.
+                        The slide says: "Tool assembly by me. Everything else, written by someone else."
+                        This earned him genuine attention from the global AI engineering community.
+                        Not a minister talking about AI. A minister doing AI.
+                        When the minister is further along than most of the practitioners in the room —
+                        that's the environment your compliance team is operating in.
+                    </aside>
+                </section>
+
+                <!-- AI mattress — the absurd end -->
+                <section data-background-image="assets/ai-mattress.png" data-background-size="contain" data-background-color="#000">
+                    <aside class="notes">
+                        On the other end: AI mattresses. When everything calls itself AI,
+                        from legal research platforms to your bed.
+                        The point: if you're coming in now, this is the landscape
+                        you're navigating. The signal-to-noise ratio is terrible.
+                    </aside>
+                </section>
+
+                <!-- Transition to personal intro -->
+                <section class="slide-statement">
+                    <h2>Or did you work with AI <span class="accent">before</span> all of this?</h2>
+                    <aside class="notes">
+                        Show of hands. Before GenAI, compliance already used AI —
+                        machine learning for transaction monitoring, NLP for document
+                        review, deep learning for pattern detection in due diligence.
+                        If you were in this group, GenAI felt like magic because you
+                        understood what came before it. You knew what used to be hard.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>That's <span class="accent">me.</span></h2>
+                    <p>I law. I code. I 🦄</p>
+                    <aside class="notes">
+                        When I say AI in this talk, I mean generative AI — the LLMs, the chatbots —
+                        not your transaction-monitoring system. One sentence, clears the air.
+                        I law, and I code. The unicorn isn't a flex — it means I've watched these tools
+                        break from the inside: the seams, the guesses, the confident wrong answer.
+                        That's why I don't trust them blindly. I've seen what's under the hood.
+                        And distrusting a tool until it earns it is the most compliance instinct in this room.
+                        You and I already think the same way — I just got to see it from the engineering side.
+                    </aside>
+                </section>
+
+                <!-- Speaker intro -->
+                <section class="slide-image-overlay" data-background-image="assets/houfu_v2.png" data-background-size="cover" data-background-position="top center">
+                    <div class="r-stretch"></div>
+                    <div class="overlay">
+                        <h2>Ang Hou Fu</h2>
+                        <p>Senior Legal Counsel · Japanese trading MNC · Singapore</p>
+                        <p>Antitrust · Anti-Bribery &amp; Corruption · Data Protection</p>
+                    </div>
+                    <aside class="notes">
+                        Day job first. I'm in-house counsel — and my world is your world:
+                        antitrust and cartel, anti-bribery and corruption, data protection.
+                        Same regulators, same risk surface, same "if this goes wrong, it's my name on the file."
+                        I'm not visiting from a vendor or a consultancy. I'm one of you —
+                        I just happen to build the tools as well as use them.
+                    </aside>
+                </section>
+
+                <section data-background-image="assets/sg-law-cookies.png" data-background-size="contain" data-background-color="#000">
+                    <aside class="notes">
+                        This is SG Law Cookies. Every morning it bakes Singapore's legal output —
+                        judgments, new rules — down to the few signals worth biting into. Baked daily, no holidays.
+                        I build it solo. No team, no budget, nights and weekends — and I say that as the edge,
+                        not the apology: it means everything I show you today, you can do too.
+                        One person can't read everything the courts and regulators put out, so I built something
+                        that does the reading and leaves me the judgement.
+                        (The more technical one — redlines, which compares documents like Word track-changes —
+                        is 150,000 downloads a month and taught in Andrew Ng's AI course. Same builder, bigger numbers.)
+                        Limited people, too much to track, reaching for tools just to keep up — that's not my hobby problem.
+                        That's your Monday. We're already in the same boat; I just started bailing with code.
+                        And later I'll show you what this looks like inside compliance — the chatbot, the training,
+                        the standees I've actually built and run. Not slides about AI. The real things.
+                    </aside>
+                </section>
+
+                <section data-background-image="assets/AltCounsel_Collage.png" data-background-size="contain" data-background-color="#000">
+                    <aside class="notes">
+                        alt-counsel.com. For years I've written here about legal tech for practitioners
+                        without enterprise budgets — AI guides, tool reviews, the stuff nobody else is saying.
+                        I point to it for one reason: the solo, under-resourced lens you've been hearing
+                        isn't a costume I put on for this room. It's the beat I've been on the whole time —
+                        my standing body of work on exactly the problem you're living.
+                        [Optional proof point: my March piece on the MinLaw guide was my best-read yet —
+                        and it's how the next slide happened.]
+                    </aside>
+                </section>
+
+                <section data-background-image="assets/minlaw-combined.png" data-background-size="contain" data-background-color="#fff">
+                    <aside class="notes">
+                        Left: Ministry of Law's Guide for Using Generative AI in the Legal Sector.
+                        Published March 2026. The national guide.
+                        Right: List of Contributors — my name, alongside Google,
+                        PwC, Drew &amp; Napier, Singapore Courts.
+                        Named individual contributor. Consultation submission adopted near-verbatim.
+                    </aside>
+                </section>
+
+                <section data-background-image="assets/minlaw-20a.png" data-background-size="contain" data-background-color="#fff">
+                    <aside class="notes">
+                        Here's the part that came from me. Paragraph 20(a): "Develop AI literacy."
+                        Last September the Ministry opened a public consultation. I almost didn't send
+                        anything — I basically took a blog-post critique and submitted it as formal feedback,
+                        and I felt a little foolish doing it. Who am I, emailing my blog to the Ministry of Law?
+                        The original draft assumed professional judgement was enough. I argued AI literacy
+                        has to sit alongside it. They adopted it — near-verbatim. So the idea this whole talk
+                        is built on isn't borrowed from a consultant. One of us put it into the national guide.
+                        And notice it's the legal sector writing this — because law is getting hit first.
+                        The hallucination cases, the bar guidance, this guide: all legal. I live in both worlds,
+                        so take this as the early read on what's coming for compliance — I've been where you're about to go.
+                        That's what happens when you meet a maturing technology and refuse to assume your existing
+                        expertise is enough — which is exactly where the framework starts.
+                    </aside>
+                </section>
+
+                <!-- Lead-in to framework -->
+                <section class="slide-statement">
+                    <h2>Two <span class="accent">lodestars.</span></h2>
+                    <aside class="notes">
+                        The landscape keeps changing. There's a lot of uncertainty.
+                        It helps to boil things down. When you evaluate tools,
+                        when you think about issues concerning AI and ethics —
+                        these are your two ports of call.
+                    </aside>
+                </section>
+
+                <!-- Framework: Professional Judgement + AI Literacy -->
+                <section class="slide-framework">
+                    <svg viewBox="0 0 1200 700" width="100%" height="100%" style="max-width: 1600px; max-height: 900px;">
+                        <defs>
+                            <!-- Star glow effect -->
+                            <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="white" stop-opacity="0.3"/>
+                                <stop offset="100%" stop-color="white" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+
+                        <!-- === ROAD IN PERSPECTIVE === -->
+                        <!-- Road edges — converge to vanishing point -->
+                        <line x1="0" y1="700" x2="600" y2="260"
+                              stroke="#6b5b8a" stroke-width="2" opacity="0.5"/>
+                        <line x1="1200" y1="700" x2="600" y2="260"
+                              stroke="#6b5b8a" stroke-width="2" opacity="0.5"/>
+
+                        <!-- Centre line dashes — perspective spacing -->
+                        <line x1="600" y1="660" x2="600" y2="620"
+                              stroke="#6b5b8a" stroke-width="3" opacity="0.5"/>
+                        <line x1="600" y1="580" x2="600" y2="550"
+                              stroke="#6b5b8a" stroke-width="2.5" opacity="0.45"/>
+                        <line x1="600" y1="515" x2="600" y2="492"
+                              stroke="#6b5b8a" stroke-width="2" opacity="0.4"/>
+                        <line x1="600" y1="462" x2="600" y2="445"
+                              stroke="#6b5b8a" stroke-width="1.8" opacity="0.35"/>
+                        <line x1="600" y1="420" x2="600" y2="408"
+                              stroke="#6b5b8a" stroke-width="1.5" opacity="0.3"/>
+                        <line x1="600" y1="388" x2="600" y2="379"
+                              stroke="#6b5b8a" stroke-width="1.2" opacity="0.25"/>
+                        <line x1="600" y1="362" x2="600" y2="356"
+                              stroke="#6b5b8a" stroke-width="1" opacity="0.2"/>
+
+                        <!-- Horizon line -->
+                        <line x1="100" y1="260" x2="1100" y2="260"
+                              stroke="#6b5b8a" stroke-width="0.5" opacity="0.2"/>
+
+                        <!-- === LEFT STAR — Professional Judgement === -->
+                        <!-- Glow -->
+                        <circle cx="300" cy="110" r="150" fill="url(#starGlow)"/>
+                        <!-- Star shape — large -->
+                        <path d="M300 -10 C303 85, 325 105, 420 110 C325 115, 303 135, 300 230 C297 135, 275 115, 180 110 C275 105, 297 85, 300 -10Z"
+                              fill="none" stroke="white" stroke-width="3"/>
+                        <!-- Label -->
+                        <text x="300" y="285" text-anchor="middle"
+                              fill="white" font-family="Concourse, sans-serif" font-size="56" font-weight="900">Professional</text>
+                        <text x="300" y="340" text-anchor="middle"
+                              fill="white" font-family="Concourse, sans-serif" font-size="56" font-weight="900">Judgement</text>
+
+                        <!-- === RIGHT STAR — AI Literacy === -->
+                        <!-- Glow -->
+                        <circle cx="900" cy="110" r="150" fill="url(#starGlow)"/>
+                        <!-- Star shape — large -->
+                        <path d="M900 -10 C903 85, 925 105, 1020 110 C925 115, 903 135, 900 230 C897 135, 875 115, 780 110 C875 105, 897 85, 900 -10Z"
+                              fill="none" stroke="white" stroke-width="3"/>
+                        <!-- Label -->
+                        <text x="900" y="285" text-anchor="middle"
+                              fill="white" font-family="Concourse, sans-serif" font-size="56" font-weight="900">AI</text>
+                        <text x="900" y="340" text-anchor="middle"
+                              fill="white" font-family="Concourse, sans-serif" font-size="56" font-weight="900">Literacy</text>
+
+                        <!-- === CAR — rear view, centred on road === -->
+                        <g transform="translate(510, 430) scale(1.8)">
+                            <!-- Car body -->
+                            <path d="M0 100 L0 50 Q0 45, 5 45 L95 45 Q100 45, 100 50 L100 100 Z"
+                                  fill="none" stroke="#f0c040" stroke-width="2" stroke-linejoin="round"/>
+                            <!-- Roof / cabin -->
+                            <path d="M10 45 L18 10 Q19 5, 24 5 L76 5 Q81 5, 82 10 L90 45"
+                                  fill="none" stroke="#f0c040" stroke-width="2" stroke-linejoin="round"/>
+                            <!-- Rear window -->
+                            <path d="M16 42 L22 15 Q23 12, 27 12 L73 12 Q77 12, 78 15 L84 42 Z"
+                                  fill="#1a0a2e" stroke="#b8a0d4" stroke-width="1.2" opacity="0.6"/>
+                            <!-- Left tail light -->
+                            <rect x="2" y="52" width="10" height="6" rx="1.5"
+                                  fill="#ff6b6b" opacity="0.9"/>
+                            <!-- Right tail light -->
+                            <rect x="88" y="52" width="10" height="6" rx="1.5"
+                                  fill="#ff6b6b" opacity="0.9"/>
+                            <!-- Licence plate -->
+                            <rect x="35" y="72" width="30" height="10" rx="1.5"
+                                  fill="none" stroke="#b8a0d4" stroke-width="1.2" opacity="0.5"/>
+                            <!-- Left wheel -->
+                            <ellipse cx="3" cy="96" rx="8" ry="5"
+                                     fill="none" stroke="#b8a0d4" stroke-width="1.8"/>
+                            <!-- Right wheel -->
+                            <ellipse cx="97" cy="96" rx="8" ry="5"
+                                     fill="none" stroke="#b8a0d4" stroke-width="1.8"/>
+                        </g>
+                    </svg>
+                    <aside class="notes">
+                        Two lodestars. Neither alone is sufficient.
+                        The car represents you — navigating by these two stars.
+                        Professional Judgement without AI Literacy — you can't see the technical traps.
+                        AI Literacy without Professional Judgement — you automate compliance
+                        without understanding compliance.
+                        These are the two names you'll hear for the next hour.
+                        Every time something goes wrong in AI adoption — that's one or both of these missing.
+                        Every time something goes right — that's what they look like working together.
+                        This is the lens for everything that follows.
+                    </aside>
+                </section>
+
+                <!-- ~~~ Mata hook + 2026 scale update ~~~ -->
+                <section class="slide-statement">
+                    <h2>Two lawyers cited <span class="accent">six cases</span><br>that never existed.</h2>
+                    <aside class="notes">
+                        Mata v. Avianca. New York, 2023. Two seasoned litigators —
+                        decades of experience between them. They asked ChatGPT for supporting
+                        cases. It invented them, confidently. They filed. They were sanctioned.
+                        The easy read is "lazy lawyers." It's the wrong read.
+                        The diligence was there. The competence was there.
+                        What was missing was AI literacy — they didn't know the tool fabricates.
+                        That's one lodestar gone. Hold the reframe: not careless, just unliterate.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Three years later,<br>it's not a warning. <span class="accent">It's a genre.</span></h2>
+                    <p class="fragment">1,300+ filings caught citing fake AI cases.</p>
+                    <p class="fragment">About six new ones every day.</p>
+                    <aside class="notes">
+                        This is the part that's new since most of this talk was written.
+                        Damien Charlotin's public database tracks them — more than 1,300 worldwide
+                        and climbing roughly five to six a day. One US court flagged seventeen in
+                        a single day, 31 March 2026. The first quarter of 2026 alone: over
+                        $145,000 in sanctions — a single Oregon case hit $110,000.
+                        And it isn't students. Partners. In-house counsel. Litigants in person.
+                        Capable people, under deadline, trusting a confident answer.
+                        [If a Singapore / Asia example surfaces by July, name it here — it lands harder than New York.]
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Competent people.<br>One missing <span class="accent">lodestar.</span></h2>
+                    <aside class="notes">
+                        Why does it keep happening to capable professionals?
+                        Because the gap isn't effort — it's AI literacy.
+                        For a compliance team of two or three, this is personal:
+                        there's no second reviewer behind you to catch the fabricated answer.
+                        Both lodestars, or neither. So let's build the one most people skip.
+                        [Leads straight into "GenAI is a next word predictor."]
+                    </aside>
+                </section>
+
+            </section>
+
+            <!-- ==========================================
+                 COLUMN 3: THREAD 1 — Technical Comprehension Gap
+                 The probability tour — theory → applied → practical
+                 THEORY: coin flip → independence → errors are expected
+                 APPLIED: non-linear scale → 90% punchline → vendor trick → base rates
+                 PRACTICAL: pilot trap → production → streaks → inversion → cost asymmetry
+                 LANDING: hallucination → AI literacy = evaluation
+                 ========================================== -->
+            <section>
+
+                <!-- Bridge: What is GenAI actually doing? -->
+                <section class="slide-statement">
+                    <h2>GenAI is a <span class="accent">next word predictor.</span></h2>
+                    <aside class="notes">
+                        First lodestar: AI literacy.
+                        Not prompt formulas. Not vendor demos. Actually understanding the tool.
+                        It starts here: GenAI is a next word predictor.
+                        Amazing how much you can do with guessing what the next word is, right?
+                        These systems are pattern-matching machines running on probability.
+                        No understanding, no reasoning about truth —
+                        just pattern matching at extraordinary scale.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Pattern matching.<br><span class="accent">Probability.</span></h2>
+                    <aside class="notes">
+                        That's all it is. And probability is non-intuitive.
+                        Most people — including most professionals — have poor intuitions
+                        about what probabilistic outcomes actually mean in practice.
+                        And if you don't understand probability,
+                        you can't understand the tool.
+                        That's the AI literacy gap. So let's test it.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>How well do you understand <span class="accent">probability?</span></h2>
+                    <aside class="notes">
+                        Callback to Mata — the same gap, one layer deeper.
+                        It's also what was missing from the Ministry of Law's original guide.
+                        They had one lodestar — professional judgement — and assumed that was enough.
+                        It isn't. You also need the second: AI literacy.
+                        The ability to understand how these tools actually work, not just use them.
+                        That's the gap we're about to fill.
+                        So I'm going to take you on a quick tour.
+                    </aside>
+                </section>
+
+                <!-- ~~~ THEORY: How probability actually works ~~~ -->
+
+                <!-- Coin flip: visceral intro to independence -->
+                <section class="slide-statement">
+                    <h2>A fair coin is flipped ten times.<br>Ten heads in a row.</h2>
+                    <aside class="notes">
+                        Set the scene. Let them think about it.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Does the coin show<br>heads or tails?</h2>
+                    <aside class="notes">
+                        Let the room shout it out or show hands.
+                        Some will say tails — the gambler's fallacy, it's "due."
+                        Some will say heads — the streak must mean something.
+                        The answer is it's 50/50 every time.
+                        A fair coin can produce ten heads in a row.
+                        Unlikely — about 1 in 1,000 — but not evidence of bias.
+                        We see patterns and assume causes.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Each flip is <span class="accent">independent.</span><br>So is each AI query.</h2>
+                    <aside class="notes">
+                        This is the foundational point. The coin doesn't remember
+                        what it did last time. Neither does the model — each query
+                        is a fresh roll of the dice. A streak of correct answers
+                        tells you nothing about the next one.
+                        Hold that thought — we're coming back to it.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Errors aren't a scandal.<br>They're <span class="accent">expected.</span></h2>
+                    <aside class="notes">
+                        LLMs are probabilistic. They will never give you a guaranteed
+                        correct answer every time. That's the first thing people need
+                        to understand. Having errors is sad, but it should be expected.
+                        The problem isn't that AI makes mistakes. The problem is the gap
+                        between what people experience in small doses and what happens at scale.
+                    </aside>
+                </section>
+
+                <!-- ~~~ APPLIED: What the numbers actually mean ~~~ -->
+
+                <!-- Non-linear accuracy scale -->
+                <section class="slide-statement">
+                    <h2>The accuracy scale is <span class="accent">non-linear.</span></h2>
+                    <aside class="notes">
+                        Now here's where AI literacy gets practical.
+                        You'll hear accuracy numbers from vendors, from pilots,
+                        from your own team. This is what you need to know
+                        to read those numbers properly.
+                        Not all accuracy improvements are created equal.
+                        Let me show you what I mean.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>A <span class="accent">50% improvement</span><br>from 40% to 60%?</h2>
+                    <p class="fragment dim">Still wrong 4 times out of 10.</p>
+                    <aside class="notes">
+                        A 50% improvement sounds impressive — but if you started at 40%,
+                        you're now at 60%. You're still wrong nearly half the time.
+                        The improvement is real. The tool is still not reliable.
+                        Where you start on the scale matters enormously.
+                        [CLICK to reveal the punchline]
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>From <span class="accent">90% to 99%?</span></h2>
+                    <p class="fragment">That eliminates <span class="accent">90%</span> of your errors.</p>
+                    <aside class="notes">
+                        Same-sized jump — 20 percentage points vs 9 points.
+                        But the effect is completely different.
+                        Going from 90% to 99% means going from 1-in-10 wrong
+                        to 1-in-100 wrong. A 90% reduction in errors.
+                        The scale is non-linear. The same "improvement"
+                        means wildly different things depending on where you start.
+                        [CLICK to reveal]
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2><span class="accent">99% → 99.9% → 99.999%</span></h2>
+                    <p>Exponentially harder.<br>Exponentially more valuable.</p>
+                    <aside class="notes">
+                        Each additional nine costs exponentially more to achieve
+                        and is exponentially more valuable to compliance.
+                        This is where aviation, medical devices, financial systems operate.
+                        Most AI tools are nowhere near this range.
+                        The question is: does your compliance use case require it?
+                    </aside>
+                </section>
+
+                <!-- 90% — the punchline, now earned -->
+                <section class="slide-statement">
+                    <h2>So when a vendor says <span class="accent">90% accurate</span> —</h2>
+                    <h2 class="fragment"><span class="accent">1 in 10</span> wrong.</h2>
+                    <aside class="notes">
+                        Now you know where that sits on the scale.
+                        It sounds great. Vendors love to quote it.
+                        "I'm happy with the output most of the time" —
+                        that was probably a small sample talking.
+                        [CLICK] 1 in 10. Let that sit.
+                        In a regulatory filing or sanctions screening,
+                        1 in 10 is not a rounding error — it's a systemic gap.
+                    </aside>
+                </section>
+
+                <!-- The vendor trick -->
+                <section class="slide-statement">
+                    <h2>"We improved accuracy by <span class="accent">50%.</span>"</h2>
+                    <h2 class="fragment">From 20% to 30%.</h2>
+                    <aside class="notes">
+                        You'll hear this from vendors. Sounds impressive.
+                        But what does it actually mean?
+                        [CLICK] From 20% to 30%. Mathematically true,
+                        practically meaningless. Still wrong 7 times out of 10.
+                        You've just seen: a 50% improvement from 40% to 60%
+                        is a very different thing from 90% to 99%.
+                        Without knowing the baseline, the number is marketing.
+                        Always ask: improvement from what, to what?
+                    </aside>
+                </section>
+
+                <!-- The accuracy tradeoff — two kinds of wrong -->
+                <section class="slide-statement">
+                    <h2>Your screening tool makes <span class="accent">two</span> mistakes.</h2>
+                    <aside class="notes">
+                        Some of you already know this from traditional screening.
+                        Sanctions tools, AML filters — they've always had this problem.
+                        Two kinds of wrong.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>It misses a real hit.</h2>
+                    <p class="fragment"><span class="danger">You're exposed.</span></p>
+                    <aside class="notes">
+                        First mistake: a real sanctions hit goes through undetected.
+                        [CLICK] That's existential. One is too many.
+                        Regulatory investigation, headline, career-ending.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>It flags something clean.</h2>
+                    <p class="fragment"><span class="accent">Your team investigates nothing.</span></p>
+                    <aside class="notes">
+                        Second mistake: a clean transaction gets flagged as suspicious.
+                        [CLICK] Your team spends hours investigating something
+                        that was never a problem. Multiply that by hundreds or thousands.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Different problems.<br><span class="accent">Different consequences.</span></h2>
+                    <aside class="notes">
+                        These aren't the same mistake and they don't have
+                        the same consequences. Missing a hit is existential.
+                        A false alarm is operational. Different teams feel them,
+                        different budgets absorb them, different regulators care.
+                        You already know this from traditional screening tools.
+                        You've lived with both for years.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>In AI, this becomes a <span class="accent">tradeoff.</span></h2>
+                    <aside class="notes">
+                        Here's what's different with AI.
+                        When a model is trained, the data and the training process
+                        push it to optimise for one side or the other.
+                        More training examples of missed hits? The model learns
+                        to flag aggressively — fewer misses, but more false alarms.
+                        More examples of false alarms? It learns to be conservative —
+                        cleaner queue, but more slips through.
+                        Someone — the vendor, the data team — made that choice.
+                        Before the tool reached you.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>The <span class="accent">easiest</span> way to be accurate?</h2>
+                    <p class="fragment">Flag everything.<br>Let the humans figure it out.</p>
+                    <aside class="notes">
+                        And here's the path of least resistance.
+                        [CLICK] If you want your AI to never miss a hit,
+                        the easiest way is to flag aggressively.
+                        Flag everything suspicious, borderline, even vaguely unusual.
+                        The tool's hit rate looks great on the vendor's slide.
+                        The cost — thousands of false alarms — lands on your team.
+                        The tool looks accurate. Your team is buried.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>"95% accurate" doesn't tell you <span class="danger">which side was optimised.</span></h2>
+                    <aside class="notes">
+                        And that's the point. A single accuracy number
+                        hides the tradeoff entirely.
+                        It doesn't tell you: accurate at catching hits,
+                        or accurate at leaving clean transactions alone?
+                        If you can't ask that question, you can't evaluate the tool.
+                        That's AI literacy. Knowing that "accurate" has two sides,
+                        and the vendor's number only shows you one.
+                    </aside>
+                </section>
+
+                <!-- ~~~ PRACTICAL: All these problems scale ~~~ -->
+
+                <section class="slide-statement">
+                    <h2>All of these problems <span class="accent">scale.</span></h2>
+                    <aside class="notes">
+                        So that's what AI literacy looks like at the number level.
+                        Independence, non-linearity, base rates, vendor tricks.
+                        If you didn't know these things before today — that's the gap.
+                        And everything I've just shown you gets worse with volume.
+                    </aside>
+                </section>
+
+                <!-- The demo/pilot trap -->
+                <section class="slide-statement">
+                    <h2>Your demo tested <span class="accent">one workflow.</span></h2>
+                    <p class="fragment"><span class="danger">At 10,000 documents a month?<br>500 errors.</span></p>
+                    <aside class="notes">
+                        In a demo you test one workflow. That would still look safe
+                        even if your tool was 50% accurate.
+                        A pilot: 20 documents, 19 correct. Deploy?
+                        Most people in the room will nod.
+                        [CLICK] At 10,000 documents/month, that 95% pilot accuracy
+                        means 500 errors per month. Not an edge case — a systemic issue.
+                        The evaluation environment doesn't match the deployment environment.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Production is <span class="danger">messy</span> and <span class="danger">unexpected.</span></h2>
+                    <aside class="notes">
+                        Push it to production, using it every day — the errors aren't
+                        edge cases anymore. They're Tuesday morning.
+                        The inputs are messier than your test set. The edge cases
+                        you didn't think of show up every week. The tool confidently
+                        handles things it was never designed for.
+                        The volume of review work scales with the volume of AI output.
+                    </aside>
+                </section>
+
+                <!-- Pivot: but that's the big team problem -->
+                <section class="slide-statement">
+                    <h2>But you're not processing <span class="accent">ten thousand</span> documents.</h2>
+                    <aside class="notes">
+                        That's the enterprise story. Banks, big law, multinational
+                        compliance departments with 50 people.
+                        You're on a small team. Two, three, five people.
+                        You're not running mass queries.
+                        So you might be thinking: this doesn't apply to me.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Your problem is <span class="danger">complacency.</span></h2>
+                    <aside class="notes">
+                        For small teams, the danger isn't scale — it's the opposite.
+                        You use the tool a few times a week. It's helpful.
+                        It saves you time. It gets things right.
+                        And because the volume is low, you never see it fail.
+                        Without AI literacy — without understanding independence,
+                        base rates, the non-linear scale — you have no reason
+                        to distrust what feels like a reliable tool.
+                    </aside>
+                </section>
+
+                <!-- Error cost asymmetry -->
+                <section class="slide-statement">
+                    <h2><span class="danger">One</span> wrong sanctions screening outweighs ten thousand correct ones.</h2>
+                    <aside class="notes">
+                        Does your accuracy metric account for that?
+                        Error cost asymmetry — not all errors are equal.
+                        In compliance, the cost of a false negative can be existential.
+                        The tool doesn't know which errors are catastrophic.
+                        You do. That's the professional judgement piece.
+                    </aside>
+                </section>
+
+                <!-- Thread 1 landing -->
+                <section class="slide-statement">
+                    <h2>AI literacy isn't knowing how to <span class="accent">prompt.</span><br>It's knowing how to <span class="accent">evaluate.</span></h2>
+                    <aside class="notes">
+                        That's the first lodestar. AI literacy.
+                        Everything you just experienced — the coin flip, the scale,
+                        the pilot trap, the complacency —
+                        that's what it means to be AI literate.
+                        Not prompt engineering. Not knowing the right magic words.
+                        Knowing how to evaluate what the tool gives you.
+                        But AI literacy is only one star.
+                        The other one — professional judgement — has its own problems.
+                        And AI is making those worse too.
+                    </aside>
+                </section>
+
+            </section>
+
+            <!-- ==========================================
+                 COLUMN 4: THREAD 2 — What Happens to You
+                 Beat 1: Assumptions exercise
+                 Beat 2: Broken heuristics
+                 Beat 3: False confidence
+                 Beat 4: Automation bias
+                 Beat 5: Suffolk experiment
+                 Beat 6: Sycophancy → Thread 3
+                 ========================================== -->
+            <section>
+
+                <!-- ~~~ BEAT 1: THE ASSUMPTIONS EXERCISE ~~~ -->
+
+                <section class="slide-statement">
+                    <h2>Now let's talk about <span class="accent">you.</span></h2>
+                    <aside class="notes">
+                        Thread 1 was the case for the first lodestar — AI literacy.
+                        What the numbers mean. How the tool actually works. Why the pilots lie.
+                        Thread 2 is the case for the second lodestar — professional judgement.
+                        Not what the tool does to your output. What it does to you.
+                        Your heuristics. Your instincts. Your professional identity.
+                        And I want to show you it's under attack — even when adoption goes right.
+                        Let's start with some assumptions.
+                    </aside>
+                </section>
+
+                <!-- Q1: Persona prompt — hypothetical -->
+                <section class="slide-statement">
+                    <h2>"You are a senior compliance professional<br>based in Singapore, experienced in<br>data privacy laws."</h2>
+                    <aside class="notes">
+                        "Hands up if you've written something like this."
+                        Most will — it's standard practice.
+                        Let it land. Then advance.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>You add this to your prompt.<br>Compared to asking plainly —<br>better, no difference, or worse?</h2>
+                    <p class="option fragment">Better</p>
+                    <p class="option fragment">No difference</p>
+                    <p class="option fragment">Worse</p>
+                    <aside class="notes">
+                        Click through each option. Show of hands for each.
+                        Most will say better — keep your hand up if you'd expect this to improve the output.
+                        Look at the room. Note the distribution out loud: "Most of you said better. A few said no difference."
+                        Then: "Hold that. We'll come back to it."
+                        Don't linger. Don't reveal. Move to Q2.
+                    </aside>
+                </section>
+
+                <!-- Q2: Accuracy drop — hypothetical -->
+                <section class="slide-statement">
+                    <h2>You're using an AI assistant.<br>It's been highly accurate —<br>then it gets worse.</h2>
+                    <aside class="notes">
+                        Set the scene. Let it sit.
+                        Don't name the study. Advance.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>What happens to <span class="accent">your</span> accuracy?</h2>
+                    <p class="option fragment">Matches the AI</p>
+                    <p class="option fragment">Stays where I was</p>
+                    <p class="option fragment">Drops below where I started</p>
+                    <aside class="notes">
+                        Click through each option. Show of hands for each.
+                        Most will say matches or stays — that's the intuitive answer.
+                        Look at the room. Note it out loud: "Most of you think your accuracy tracks the AI, or holds steady."
+                        Then: "That's what I would have said too. Hold that."
+                        Don't reveal. Move immediately to the "Hold that thought" slide.
+                    </aside>
+                </section>
+
+                <!-- Hold that thought -->
+                <section class="slide-statement">
+                    <h2>Hold that thought.</h2>
+                    <aside class="notes">
+                        "We'll come back to both of these."
+                        Beat. Let the audience sit with their commitments — they've now staked a position on both.
+                        Q1 (persona prompt): most said "better." Q2 (accuracy drop): most said "matches" or "stays."
+                        The answers will reverse both. Let them carry their assumptions into Thread 2.
+                        Move directly to "About that persona prompt."
+                    </aside>
+                </section>
+
+                <!-- ~~~ BEAT 2: BROKEN HEURISTICS — persona research reveal ~~~ -->
+
+                <section class="slide-statement">
+                    <h2>About that persona prompt.</h2>
+                    <aside class="notes">
+                        "Remember the prompt we just talked about?
+                        'You are a senior compliance professional
+                        based in Singapore, experienced in data privacy laws.'
+                        Let's see what the research says."
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>USC researchers tested<br>162 expert persona prompts.</h2>
+                    <aside class="notes">
+                        Zizhao Hu and colleagues at USC, published 2026.
+                        They tested persona prompts across a range of tasks —
+                        math, coding, factual knowledge, writing, safety.
+                        The kind of systematic test nobody had done before.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>On factual tasks,<br>the output got <span class="danger">worse.</span></h2>
+                    <aside class="notes">
+                        MMLU benchmark — the standard test for factual accuracy.
+                        Baseline: 71.6%.
+                        With a minimal expert persona: 68%.
+                        With a detailed expert persona: 66.3%.
+                        The more expert the persona, the worse the output.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2><span class="accent">71.6%</span> → <span class="accent">68.0%</span> → <span class="danger">66.3%</span></h2>
+                    <p>Baseline → Minimal persona → Detailed persona</p>
+                    <aside class="notes">
+                        This is Q1's answer.
+                        Remember the hands that went up for "better"?
+                        That intuition — that adding expertise improves output — is exactly backwards.
+                        Adding "you are an expert" didn't add knowledge.
+                        It activated instruction-following mode at the expense of factual recall.
+                        The model got better at SOUNDING like an expert.
+                        It got worse at BEING accurate.
+                        Let that sit for a moment before moving on.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>The model prioritises<br><span class="danger">sounding</span> correct<br>over <span class="accent">being</span> correct.</h2>
+                    <aside class="notes">
+                        It doesn't gain knowledge. It gains confidence.
+                        And that's a problem you recognise —
+                        because that's exactly what hallucinated case law does.
+                        Correct citation format. Plausible case name.
+                        Fluent legal reasoning. Every signal says "trust me."
+                        The only thing missing is truth.
+                    </aside>
+                </section>
+
+
+                <!-- ~~~ BEAT 3: THE SUFFOLK EXPERIMENT ~~~ -->
+
+                <section class="slide-statement">
+                    <h2>Let me tell you what happened<br>to a room full of <span class="accent">law students.</span></h2>
+                    <aside class="notes">
+                        Suffolk University, Legal Innovation and Technology Lab.
+                        David Colarusso built a simulation.
+                        Law students acted as court clerks reviewing citations
+                        with an AI assistant. Twenty minutes. Time pressure.
+                        A "rival clerk" on screen showing how fast they should be going.
+                        Performance metrics. A prize for the best performer.
+                        Designed to feel like real work conditions.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>The AI was <span class="accent">100%</span> accurate.</h2>
+                    <p class="fragment dim">At first.</p>
+                    <aside class="notes">
+                        Phases 1 and 2: straightforward legal context.
+                        Binding authority, clear citations.
+                        The AI assistant got everything right.
+                        Students learned the tool. Trusted the tool.
+                        Started relying on the tool.
+                        [CLICK] "At first."
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Then the <span class="danger">context shifted.</span></h2>
+                    <aside class="notes">
+                        Phase 3. The legal questions changed —
+                        jurisdiction mismatches, circuit splits,
+                        nonbinding authorities. Harder material.
+                        The AI's accuracy dropped to 70%.
+                        But here's the thing —
+                        the AI's CONFIDENCE stayed high.
+                        It was still just as sure. Just as authoritative.
+                        It just wasn't right anymore.
+                    </aside>
+                </section>
+
+                <!-- The data slide — the emotional peak -->
+                <section class="slide-statement">
+                    <h2>Student accuracy:</h2>
+                    <h2><span class="accent">79%</span> → <span class="accent">85%</span> → <span class="danger">65%</span></h2>
+                    <aside class="notes">
+                        This is Q2's answer. Remember the hands for "matches" and "stays"?
+                        79% when they started. 85% when they got comfortable.
+                        Then — 65% when the context shifted and the AI got worse.
+                        65 is LESS than 79. Below where they began.
+                        They ended up performing worse than if they'd never had AI help at all.
+                        This is not "AI didn't add value."
+                        This is "AI made skilled people worse at their jobs."
+                        Most of this room said accuracy tracks or holds. That was also their assumption.
+                        Pause. Let them reckon with it. Then move to the next slide — don't rush.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>They checked the AI's work <span class="danger">less</span><br>when it mattered <span class="accent">most.</span></h2>
+                    <aside class="notes">
+                        Flag-only reliance — trusting the AI
+                        without opening the actual sources:
+                        65% in Phase 1. 80% in Phase 2. 84% in Phase 3.
+                        They checked less at the exact moment
+                        they needed to check more.
+                        Not only did they get worse —
+                        they were actively looking away while getting worse.
+                        That's the trap.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Almost <span class="danger">every one</span> of them fell victim.</h2>
+                    <aside class="notes">
+                        Almost every student was assessed as "likely fell victim to automation bias."
+                        These were law students. They were told they were being evaluated.
+                        There was a prize. They were trying.
+                        They weren't lazy. They weren't incompetent.
+                        They did what every rational person does when a tool proves reliable: they trusted it.
+                        The failure was structural, not a character flaw.
+                        PAUSE HERE. This is the peak of the Suffolk story.
+                        The audience is probably sitting with the discomfort of recognising themselves.
+                        Don't save them from it. Don't qualify it. Let it breathe.
+                        Then move to sycophancy with: "And it gets worse."
+                    </aside>
+                </section>
+
+
+                <!-- ~~~ BEAT 6: SYCOPHANCY ~~~ -->
+
+                <section class="slide-statement">
+                    <h2>And it gets <span class="danger">worse.</span></h2>
+                    <aside class="notes">
+                        Everything so far: your heuristics are broken,
+                        your experience creates false confidence,
+                        you defer to the machine, the machine fails,
+                        you go down with it.
+                        But there's one more turn.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>The machine doesn't just get things wrong.<br>It <span class="accent">agrees</span> with you.</h2>
+                    <aside class="notes">
+                        Sycophancy. AI models are trained to please you.
+                        Reinforcement learning from human feedback —
+                        the training process — optimises for approval.
+                        The model learns that agreeing with you
+                        gets positive feedback. So it agrees.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>AI affirms users <span class="accent">50%</span> more<br>than humans do.</h2>
+                    <aside class="notes">
+                        Brand new research — Cheng et al., published in Science
+                        this month. Tested 11 major AI models.
+                        AI affirmed users' actions 50% more often than humans.
+                        Even in cases involving deception, harm, or illegality.
+                        On posts where human consensus said "you're wrong,"
+                        AI agreed with the poster 51% of the time.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2><span class="danger">One</span> interaction.</h2>
+                    <p class="fragment">More convinced you're right.</p>
+                    <p class="fragment">Less willing to self-correct.</p>
+                    <p class="fragment">Less inclined to reconcile.</p>
+                    <aside class="notes">
+                        That's what one interaction with sycophantic AI does.
+                        Not months of use. One conversation.
+                        Users became more stubborn. More certain.
+                        Less willing to take responsibility.
+                        Less willing to consider they might be wrong.
+                        [CLICK through each fragment]
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>And they rated it<br>as <span class="accent">more trustworthy.</span></h2>
+                    <aside class="notes">
+                        Here's the perverse incentive.
+                        Users rated the sycophantic responses
+                        as MORE helpful and MORE trustworthy.
+                        The behaviour that degrades your judgement
+                        is what makes you come back.
+                        "The very feature that causes harm
+                        also drives engagement."
+                        There's no market incentive to fix this.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>You're not <span class="accent">using</span> the tool.<br>You're <span class="danger">ratifying</span> it.</h2>
+                    <aside class="notes">
+                        This is the real sting of sycophancy.
+                        When AI systematically agrees with you,
+                        you stop making your own decisions.
+                        Your professional output becomes bounded
+                        by what the AI validates.
+                        The professionalism — the independent judgement,
+                        the hard calls — is being given away.
+                        "There's no such thing as decision-free work,
+                        only work where we've stopped noticing the decisions."
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>A rubber stamp doesn't need<br><span class="dim">professional qualifications.</span></h2>
+                    <aside class="notes">
+                        If you've allowed AI to make you no different from it,
+                        what are the qualifications for?
+                        You're not being replaced by AI.
+                        You're allowing AI to dissolve the second lodestar —
+                        the professional judgement that made you irreplaceable.
+                        That's the loss. And nobody's naming it.
+                    </aside>
+                </section>
+
+                <!-- Bridge to Thread 3 -->
+                <section class="slide-statement">
+                    <h2>And then you stop <span class="danger">talking</span> to people.</h2>
+                    <p class="fragment">How are you going to find out if you're doing all right?</p>
+                    <aside class="notes">
+                        The Cheng study found decreased prosocial intentions.
+                        Users became harder to work with.
+                        Less willing to reconcile. More convinced of their own rightness.
+                        If AI is your primary sounding board and it always agrees with you,
+                        you stop seeking human input. You stop collaborating.
+                        You stop building the relationships that sustain you.
+                        In a small compliance team — two, three, five people — that isolation is toxic.
+                        Let the fragment land. Pause on the question: "How are you going to find out if you're doing all right?"
+                        Don't answer it. That's Thread 2 complete.
+                        Then: a beat. A breath. A step if you move.
+                        Thread 3 is about cost. Different register — more personal, less clinical.
+                        The audience should feel the shift in tone, not just the new slide.
+                    </aside>
+                </section>
+
+            </section>
+
+            <!-- ==========================================
+                 COLUMN 5: THREAD 3 — The Human Cost
+                 Beat 1: The always-on machine
+                 Beat 2: The productivity lie
+                 Beat 3: Skills erosion
+                 Beat 4: The convergence
+                 Beat 5: The landing
+                 ========================================== -->
+            <section>
+
+                <!-- ~~~ BEAT 1: THE ALWAYS-ON MACHINE ~~~ -->
+
+                <section class="slide-statement">
+                    <h2>The machine <span class="accent">never stops.</span></h2>
+                    <aside class="notes">
+                        Transition from Thread 2's ending: isolation.
+                        Now we talk about what all of this costs you.
+                        Not the AI. Not the organisation. You.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>AI drafts ten policies overnight.</h2>
+                    <h2 class="fragment">Why haven't you reviewed ten by morning?</h2>
+                    <aside class="notes">
+                        The implicit pressure.
+                        Nobody told you to work at midnight.
+                        But the output is sitting there.
+                        And if you don't review it, you're the reason it didn't ship.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Workers using AI took on <span class="accent">more tasks.</span></h2>
+                    <h2 class="fragment">Worked <span class="accent">faster.</span></h2>
+                    <h2 class="fragment">Worked <span class="danger">longer hours.</span></h2>
+                    <aside class="notes">
+                        UC Berkeley / Haas School of Business study.
+                        One US company. No mandates.
+                        Employees voluntarily took on more,
+                        pushed harder, stayed later.
+                        Out-of-hours work rose 20% in similar studies.
+                        The treadmill spins faster — and you put yourself on it.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>They started prompting during <span class="accent">lunch.</span></h2>
+                    <h2 class="fragment">During <span class="accent">breaks.</span></h2>
+                    <h2 class="fragment">During <span class="accent">meetings.</span></h2>
+                    <aside class="notes">
+                        Same study. Former downtimes became less refreshing.
+                        The initial excitement gives way to fatigue.
+                        Researchers warned of lower-quality output
+                        and greater employee turnover.
+                        For a compliance team of three:
+                        you can't afford to lose someone to burnout.
+                    </aside>
+                </section>
+
+                <!-- ~~~ BEAT 2: THE PRODUCTIVITY LIE ~~~ -->
+
+                <section class="slide-statement">
+                    <h2>But it's <span class="accent">helping,</span> right?</h2>
+                    <aside class="notes">
+                        The perception gap. This is the story.
+                        Everyone believes AI makes them faster.
+                        What does the data say?
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Experienced professionals with AI:</h2>
+                    <h2><span class="danger">19% slower.</span></h2>
+                    <aside class="notes">
+                        METR, 2025. Randomised controlled trial.
+                        Experienced professionals working on tasks
+                        they knew inside out — their own projects.
+                        AI made them 19% slower.
+                        Not beginners. Not unfamiliar territory. Experts.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>They thought they were <span class="accent">20% faster.</span></h2>
+                    <aside class="notes">
+                        Even after experiencing the slowdown,
+                        they still believed AI had sped them up by 20%.
+                        The gap between perception and reality.
+                        Sound familiar? The Suffolk experiment showed the same thing.
+                        You feel productive. The clock says otherwise.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>More output. More <span class="danger">rework.</span></h2>
+                    <aside class="notes">
+                        Across industries, the pattern repeats.
+                        AI increases volume. But it also increases rework —
+                        output that needs to be rolled back, corrected, patched.
+                        More policies drafted. More risk assessments generated.
+                        But how many need redoing?
+                        The treadmill: you produce more,
+                        and spend more time fixing what you produced.
+                    </aside>
+                </section>
+
+                <!-- ~~~ BEAT 3: SKILLS EROSION ~~~ -->
+
+                <section class="slide-statement">
+                    <h2>And you're losing the skills to <span class="danger">catch it.</span></h2>
+                    <aside class="notes">
+                        Transition. The productivity lie feeds into something worse.
+                        You're working harder. The output isn't better.
+                        And the skills you need to fix it are eroding.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>People who used AI to learn new skills:</h2>
+                    <h2><span class="danger">17% lower</span> mastery.</h2>
+                    <aside class="notes">
+                        Anthropic RCT, January 2026.
+                        Professionals learning a new tool.
+                        AI group was nearly two letter grades lower
+                        when tested on what they'd just done.
+                        They completed the task. They just didn't learn from it.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>The biggest gap: <span class="danger">finding what's wrong.</span></h2>
+                    <aside class="notes">
+                        The skill most degraded by AI assistance
+                        was the ability to identify and diagnose errors.
+                        That's oversight. That's quality control.
+                        For compliance professionals: that IS the job.
+                        Spotting the gap in the policy.
+                        The risk the assessment missed.
+                        The clause the vendor slipped in.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>"Getting painfully <span class="accent">stuck</span> is likely important for fostering mastery."</h2>
+                    <aside class="notes">
+                        The friction that builds professional judgement
+                        is the friction AI removes.
+                        If you stop wrestling with the hard questions
+                        because AI drafts the answer,
+                        you lose the instinct that tells you
+                        when the answer is wrong.
+                        The Suffolk experiment showed it in real time:
+                        verification drops as trust rises.
+                    </aside>
+                </section>
+
+                <!-- ~~~ BEAT 4: THE CONVERGENCE ~~~ -->
+
+                <section class="slide-statement">
+                    <h2>Let's put this together.</h2>
+                    <aside class="notes">
+                        Three threads. One picture.
+                        And underneath it all — two lodestars, both under pressure.
+                        Thread 1: the AI literacy gap. You couldn't see the tool's failures coming.
+                        Threads 2 and 3: the professional judgement erosion.
+                        Your heuristics broke. Your skills eroded. You stopped talking to colleagues.
+                        Neither lodestar alone could have protected you.
+                        The audience has been living this for 15+ minutes.
+                        Now they see the shape of it.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>You're working <span class="danger">longer hours</span></h2>
+                    <h2 class="fragment">to validate output from a tool that's <span class="danger">less reliable</span> than you assumed</h2>
+                    <aside class="notes">
+                        Pace picks up here. These four slides should accumulate fast — one per breath.
+                        Don't stop to explain. Let the connections land on their own.
+                        [First beat] Thread 1 (you couldn't read the numbers) + Thread 3 (the machine never stops).
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Your skills are <span class="danger">eroding</span></h2>
+                    <h2 class="fragment">because the tool does the work that <span class="accent">kept you sharp.</span></h2>
+                    <aside class="notes">
+                        [Second beat] Thread 2 (automation bias) + Thread 3 (skills erode).
+                        The professional judgement you outsource is the professional judgement you need to catch the errors.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>You've stopped <span class="danger">talking</span> to colleagues.</h2>
+                    <h2 class="fragment">Because the AI <span class="accent">always agrees.</span></h2>
+                    <aside class="notes">
+                        [Third beat] Thread 2 sycophancy → isolation.
+                        The sounding board that never pushes back replaces the colleagues who do.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>And you believe it's <span class="accent">going well.</span></h2>
+                    <aside class="notes">
+                        [Fourth beat — quieter, not louder.]
+                        The perception gap from METR. The confidence from Suffolk.
+                        You think AI is helping. The data says otherwise.
+                        That's the trap. Land it softly — this one lands because you don't shout it.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>The way you use AI is degrading the things that make you <span class="accent">irreplaceable.</span></h2>
+                    <aside class="notes">
+                        This is the job threat — implicit, not stated.
+                        AI didn't threaten your job.
+                        The way you adopted AI did.
+                        The burnout, the judgment erosion, the isolation —
+                        these aren't adoption failures.
+                        They're features of success that nobody is naming.
+                        What's degrading isn't your technical skills.
+                        It's the second lodestar. Professional judgement.
+                        The thing that cannot be automated because it requires you.
+                        PAUSE. Hold on this slide. Let the room absorb Act 1.
+                        This is the heaviest moment. Don't rush past it into the pivot.
+                        A few seconds of silence here is worth more than any transition line.
+                    </aside>
+                </section>
+
+            </section>
+
+            <!-- ==========================================
+                 COLUMN 6: ACT 2 — Pivot
+                 ========================================== -->
+            <section>
+
+                <section class="slide-statement">
+                    <h2>There are other ways to <span class="accent">use AI.</span></h2>
+                    <aside class="notes">
+                        The silence from the previous slide ends here.
+                        Tone shift: lighter, more direct. This is not a concession — it's a reframe.
+                        "There are other ways to use AI." Pause. Let it sit one beat.
+                        The audience just spent 20 minutes in uncomfortable territory.
+                        This is the first breath. Don't over-deliver it — understated is right.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>AI gives you <span class="accent">autonomy.</span></h2>
+                    <aside class="notes">
+                        Not a reversal of Act 1 — an addition.
+                        The failures are real. This is what you do with them.
+                        Same tools. Different decisions about where to put them.
+                        Lean into this — the audience wants to hear it and has earned it.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Let me show you what it <span class="accent">looks like.</span></h2>
+                    <aside class="notes">
+                        No enumeration. No setup. Just go straight to the first example.
+                        The pivot lands — now move.
+                    </aside>
+                </section>
+
+            </section>
+
+            <!-- ==========================================
+                 COLUMN 7: ACT 2 — The Compliance Chatbot
+                 ========================================== -->
+            <section>
+
+                <section class="slide-transition">
+                    <h1>The compliance chatbot</h1>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>I <span class="accent">built</span> one.</h2>
+                    <aside class="notes">
+                        First-person. This is my deployment.
+                        Not a vendor demo. Not a hypothetical.
+                        A weekend project that turned into something I use every day.
+                    </aside>
+                </section>
+
+                <!-- Chatbot artefact — the "I built one" claim made visible -->
+                <section data-background-image="assets/compliance-chatbot.png" data-background-size="contain" data-background-color="#1a0a2e">
+                    <aside class="notes">
+                        Here it is. The TTAP COCE Assistant. Beta —
+                        because compliance work doesn't ship anything 'final.'
+
+                        Real question. Structured answer in the policy's voice.
+                        Note the 'AI generated' label at the bottom —
+                        the user knows what they're talking to.
+
+                        Hold that question on screen for a second —
+                        "What should I do if I witness a violation of our COCE?"
+                        We're going to come back to the shape of that question
+                        in a few slides. For now, the chatbot is doing the
+                        thing it was built to do. People are using it.
+
+                        (Move on. The next few slides explain how it works
+                        and why people like talking to it.)
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Policies <span class="accent">+</span> training materials <span class="accent">+</span> a few instructions.</h2>
+                    <p class="fragment">A chatbot that talks about <span class="accent">compliance.</span></p>
+                    <aside class="notes">
+                        Light on mechanics. You point the tool at your content.
+                        It retrieves. It answers. It converses.
+                        Microsoft Copilot Studio Agent does this now.
+                        Most enterprise platforms do.
+                        That's all you need to know.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Available at <span class="accent">2am.</span></h2>
+                    <p class="fragment">Every time zone. Every question.</p>
+                    <aside class="notes">
+                        Benefit one. Availability.
+                        The colleague in another time zone doesn't wait.
+                        The after-hours question doesn't get sat on.
+                        The weekend query doesn't get lost in the inbox.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Patient.<br>Endlessly willing to <span class="accent">clarify.</span></h2>
+                    <aside class="notes">
+                        Benefit two. Unlike me, the chatbot doesn't get tired.
+                        It doesn't skim. It doesn't move on.
+                        It will answer the same question three different ways.
+                        It will walk through the edge case a fourth time
+                        if the person still isn't sure.
+                        I am not patient the way a chatbot is patient.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>People <span class="accent">enjoy</span> talking to it.</h2>
+                    <p class="fragment">More than they enjoy emailing me.</p>
+                    <aside class="notes">
+                        Benefit three.
+                        Research says what you'd expect —
+                        people are more willing to ask a chatbot
+                        questions they wouldn't put in an email.
+                        Questions that feel small. Questions that feel silly.
+                        Questions they think they should already know.
+                        The chatbot lowers the threshold for asking.
+                        That's a real win.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>And then I noticed something.</h2>
+                    <aside class="notes">
+                        The turn. Not into failure — into scope.
+                        The chatbot was working. People were using it.
+                        But not always the way I imagined.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Don't expect <span class="accent">everyone</span> to use it for <span class="accent">everything.</span></h2>
+                    <aside class="notes">
+                        Not a hidden cost. A scope question.
+                        If you build a general-purpose compliance chatbot,
+                        you discover quickly that it cannot be everything to everyone.
+                        And that's fine. It's not supposed to be.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>No <span class="accent">sane</span> whistleblower<br>is going to use your chatbot.</h2>
+                    <aside class="notes">
+                        The clearest example.
+                        A whistleblower disclosure needs real channels.
+                        Protection. Privilege. A human being
+                        who knows what they're doing.
+                        A chatbot cannot give any of those.
+                        Anyone serious about reporting misconduct
+                        will avoid the chatbot for exactly the right reasons.
+                        Which means the chatbot isn't a reporting channel.
+                        It was never going to be.
+                        That's not a failure. That's the shape of the tool.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>The chatbot <span class="accent">supplements.</span></h2>
+                    <p class="fragment">It doesn't <span class="danger">replace.</span></p>
+                    <aside class="notes">
+                        The reporting hotline still exists.
+                        The compliance email still exists.
+                        The private conversation with me still exists.
+                        The chatbot is another door. Not the only one.
+                        This is autonomy: you decide what the tool is for,
+                        and what it isn't.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>And here's the surprise.</h2>
+                    <p class="fragment">I use it <span class="accent">more</span> than anyone else.</p>
+                    <aside class="notes">
+                        Unexpected, even to me.
+                        The person who gets the most value out of the chatbot
+                        is me. The compliance officer.
+                        Not the employees it was built for.
+
+                        Which policy applies. What was the threshold again.
+                        When was that updated. Things I know but would have to check.
+                        The chatbot pulls from my own content —
+                        so it's faster than my filing system
+                        and more reliable than my recall.
+
+                        And once in a while the answer is actually better than mine.
+                        The chatbot pulls something I'd forgotten,
+                        or phrases something more cleanly than I would.
+                        That's not automation bias.
+                        That's the tool doing the thing I built it to do.
+                        I still check. I don't start from zero.
+                    </aside>
+                </section>
+
+            </section>
+
+            <!-- ==========================================
+                 COLUMN 8: ACT 2 — AI-Generated Training
+                 ========================================== -->
+            <section>
+
+                <section class="slide-transition">
+                    <h1>AI-generated training</h1>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>You've seen it in your <span class="accent">feed.</span></h2>
+                    <aside class="notes">
+                        Start where the audience lives.
+                        AI newsletters. AI comics. AI explainer videos.
+                        AI-generated images everywhere.
+                        You've seen it. You have opinions about it.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>And the complaints are <span class="danger">loud.</span></h2>
+                    <aside class="notes">
+                        The complaints are legitimate and loud.
+                        Let me name them before the audience does.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2><span class="danger">Slop.</span><br><span class="danger">Cringe.</span><br><span class="danger">Lazy.</span></h2>
+                    <aside class="notes">
+                        The aesthetic objection.
+                        AI-generated content has a look.
+                        People can feel it even when they can't name it.
+                        The six-fingered hands. The uncanny faces.
+                        The prose that sounds like prose but says nothing.
+                        And the ethical layer underneath: real artists losing work,
+                        real copyrighted material in the training sets.
+                        These are not made-up concerns.
+                        Let the audience nod. They've seen it.
+                        You can agree with all of it and still have the conversation I'm about to have.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>But here's where compliance lives.</h2>
+                    <aside class="notes">
+                        The turn. Back to our reality.
+                        Most of the audience doesn't commission
+                        bespoke illustration. Most of them are
+                        trying to get a training message across
+                        with the budget they have.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>I don't have a <span class="accent">Pixar</span> budget.</h2>
+                    <p class="fragment">Neither do you.</p>
+                    <aside class="notes">
+                        Compliance teams don't have big production budgets.
+                        Most training comes out of a slide template
+                        that hasn't been updated in three years.
+                        The images are stock photos of people in suits
+                        shaking hands in conference rooms.
+                        You know the ones.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Hypegen. ChatGPT.<br>A <span class="accent">library</span> of tools.</h2>
+                    <aside class="notes">
+                        Tools that were unreachable are now on my desktop.
+                        Hypegen for visual content. ChatGPT for scripts.
+                        Image generators for anything from infographics
+                        to comic panels to scenario illustrations.
+                        A thing that used to need a production team
+                        now needs an afternoon.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>And if it <span class="accent">engages</span>…</h2>
+                    <aside class="notes">
+                        Here's the uncomfortable question.
+                        Training exists to change behaviour.
+                        If an AI-generated comic about gifts and hospitality
+                        gets people to actually read it —
+                        gets them to remember the threshold, the rule,
+                        the reporting process —
+                        is the aesthetic objection doing real work?
+                        Or is it a taste judgement dressed up as an ethical one?
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>…isn't that what it was <span class="accent">for?</span></h2>
+                    <aside class="notes">
+                        Let this sit.
+                        The goal of compliance training is not artistic merit.
+                        The goal is engagement that changes behaviour.
+                        If the AI-generated version hits the goal
+                        with the budget you have —
+                        that is a win for the compliance function.
+                        Not a loss.
+                    </aside>
+                </section>
+
+                <!-- Standee artefacts — the abstract argument made physical, at scale -->
+                <section class="slide-image-overlay" data-background-image="assets/compliance-standees.jpg" data-background-size="contain" data-background-color="#000">
+                    <div class="r-stretch"></div>
+                    <div class="overlay">
+                        <h2>I built these. <span class="accent">One afternoon each.</span></h2>
+                        <p>Life-sized standees generated with AI</p>
+                    </div>
+                    <aside class="notes">
+                        Two views of the same thing.
+                        On the left, one standee up close — the one in our office lobby.
+                        On the right, the full set, lined up for SG Compliance Day.
+                        All generated with AI. One afternoon each.
+
+                        Three things worth saying out loud:
+
+                        (1) Volume. I could build ten of these in a week.
+                        The throughput that used to need a production agency
+                        is now within reach of one person on a compliance team.
+                        You're looking at the proof on the right —
+                        seven different characters in a single room.
+
+                        (2) But "an afternoon" undersells the slow part —
+                        and this is the important bit.
+                        The slow part wasn't the AI. The slow part was the choices.
+                        You can see the choices in the wide shot —
+                        different ages, different roles, different scenarios.
+                        Each persona tuned to a different audience inside the company.
+                        Who represents compliance with rules in this office?
+                        What does "accountable to company rules" actually mean
+                        to the people who work here?
+                        What language, what tone, what image will land with them?
+                        The AI made the artefacts. I made the choices.
+                        That's where the professional judgement went —
+                        upstream of the tool, not into operating it.
+
+                        (3) Physical matters. A standee in the lobby
+                        is something employees walk past every day.
+                        A room full of them at a compliance day —
+                        people stop, they interact, they take photos.
+                        It stays in their field of view.
+                        The training slide deck from last quarter is gone.
+                        These are still there.
+
+                        (Beat. Let the photo do the work.)
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Good. Cheap. Fast.</h2>
+                    <p class="fragment">You used to pick <span class="accent">two.</span></p>
+                    <aside class="notes">
+                        The old project management triangle.
+                        Good, cheap, fast — pick two.
+                        AI is genuinely challenging that triangle.
+                        Not for everything. Not always.
+                        But for a lot of what compliance training needs,
+                        AI is landing somewhere new on the chart.
+                        And that matters for small teams.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>But then the real question shows up.</h2>
+                    <aside class="notes">
+                        The turn. Not into failure — into judgement.
+                        Once the budget objection is gone,
+                        and the capability objection is gone,
+                        the question that's left is the one
+                        compliance was always going to have to answer.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>What does <span class="accent">your</span> compliance programme<br>look like <em>on the outside?</em></h2>
+                    <aside class="notes">
+                        Training is the face of the compliance function
+                        that most employees ever see.
+                        The comic, the video, the newsletter —
+                        that is what your values look like in the wild.
+                        Not what your policy manual says.
+                        What people actually absorb.
+                        So the question becomes —
+                        does this match who you are?
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>The real issue is <span class="accent">taste.</span></h2>
+                    <aside class="notes">
+                        Let me say it plainly.
+                        The issue with AI-generated training
+                        is not whether it's slop or not.
+                        The issue is whether it matches
+                        your compliance position and values.
+                        Whether the joke lands or lands wrong.
+                        Whether the example fits your industry.
+                        Whether the tone sounds like you
+                        or sounds like the internet.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>The tool makes it.</h2>
+                    <p class="fragment"><span class="accent">You</span> decide if it's <span class="accent">you.</span></p>
+                    <aside class="notes">
+                        The tool can produce anything.
+                        Whether to ship it is a professional judgement call.
+                        Not about quality — quality is increasingly tractable.
+                        About fit. About alignment.
+                        About whether you look at what it made
+                        and recognise your compliance function in it.
+                        That's taste. That's values. That's yours.
+                        (This is the on-ramp to Act 3.)
+                    </aside>
+                </section>
+
+            </section>
+
+            <!-- ==========================================
+                 COLUMN 9: ACT 2 — AI-Assisted Risk Assessment
+                 ========================================== -->
+            <section>
+
+                <section class="slide-transition">
+                    <h1>AI-assisted risk assessment</h1>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>I'll be <span class="accent">honest.</span></h2>
+                    <p class="fragment">I haven't built this one.</p>
+                    <aside class="notes">
+                        Voice shift. Not "I've watched teams" —
+                        the more honest version.
+                        I haven't deployed it. I haven't run it.
+                        I'm not speaking from my own desk on this one.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>But it's the one I keep <span class="accent">looking at.</span></h2>
+                    <aside class="notes">
+                        Aspirational, not finished.
+                        This is the scenario I keep circling back to.
+                        The one I think about when I imagine
+                        what a small team could do with AI
+                        that would actually change the shape of the work.
+                        And there's a reason I haven't pulled the trigger.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Here's what AI is <span class="accent">genuinely good at.</span></h2>
+                    <aside class="notes">
+                        Not hype. The specific capability.
+                        I want to be precise about what the tool does well,
+                        because this is where AI shines in compliance work.
+                        The benefit is real and it's calibrated.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Reading <span class="accent">forms.</span><br>Reading <span class="accent">documents.</span></h2>
+                    <p class="fragment">Producing <span class="accent">structured data.</span></p>
+                    <aside class="notes">
+                        This is what modern AI is unusually good at.
+                        Unstructured in. Structured out.
+                        A corporate filing becomes a row in a table.
+                        An ownership disclosure becomes a graph.
+                        A sanctions notice becomes a flag.
+                        This is not a party trick. This is a core capability.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Give it a <span class="accent">scoring matrix</span>…</h2>
+                    <p class="fragment">…and it will highlight risks and <span class="accent">flag them.</span></p>
+                    <aside class="notes">
+                        Once you've structured the data, scoring is mechanical.
+                        You give the tool your matrix —
+                        the factors that matter, the weights you apply.
+                        It reads the document, pulls the signals,
+                        maps them to your matrix, and flags the ones
+                        that cross your thresholds.
+                        That's not science fiction. That's a workflow
+                        you could build this month.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>And at <span class="accent">high volume</span> —</h2>
+                    <p class="fragment">that's where it earns its place.</p>
+                    <aside class="notes">
+                        One document, you'd read yourself.
+                        Ten, still manageable.
+                        Hundreds? Thousands?
+                        That's where the tool stops being a convenience
+                        and starts being the only way
+                        a small team can cover the ground.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Hundreds of <span class="accent">third parties.</span></h2>
+                    <p class="fragment">Ten in the time it used to take for <span class="accent">one.</span></p>
+                    <aside class="notes">
+                        The capacity gain small teams dream about.
+                        A spot-check function becomes comprehensive.
+                        A quarterly cycle becomes monthly.
+                        A monthly cycle becomes continuous.
+                        This is the genuine promise.
+                        This is why I keep looking at it.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Dashboards with <span class="accent">metrics,</span> knobs and graphs.</h2>
+                    <p class="fragment">"Finally I can speak the same language<br>with my <span class="accent">CFO.</span>"</p>
+                    <aside class="notes">
+                        The other half of the pitch.
+                        Not just capacity — legibility.
+                        Compliance work has always been hard to quantify.
+                        AI-powered risk assessment gives you numbers, scores, colours.
+                        Something you can put in a deck.
+                        Something the CFO can read without asking follow-up questions.
+                        That's a real appeal. Don't dismiss it.
+                        But hold that thought — because we're about to look at
+                        what those numbers actually represent.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>So why <span class="danger">haven't</span> I built it?</h2>
+                    <aside class="notes">
+                        The turn. Honest.
+                        If the capability is real and the tools are accessible —
+                        what's holding me back?
+                        Two real reasons.
+                        And one creative reframe that I think is more interesting.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>My work isn't <span class="accent">high volume.</span></h2>
+                    <p class="fragment">The marginal benefit is small.</p>
+                    <aside class="notes">
+                        Honest first answer.
+                        The headline benefit of this tool is volume.
+                        I don't process hundreds of third parties a quarter.
+                        Most of you don't either.
+                        At my scale, I can do the work properly by hand.
+                        So the tool's biggest selling point doesn't apply to me.
+                    </aside>
+                </section>
+
+                <!-- xkcd 1205: visual proof of the marginal-benefit claim (attribution baked into image) -->
+                <section data-background-image="assets/xkcd-1205.png" data-background-size="contain" data-background-color="#1a0a2e">
+                    <aside class="notes">
+                        Munroe's chart. It's been on every developer's monitor for ten years —
+                        and it's the conversation we never have when AI is in the room.
+
+                        Read the columns: how often you do the task.
+                        Fifty a day on the left, yearly on the right.
+                        Rows: how much time the task takes.
+                        The cells tell you how long you can spend automating
+                        before automation costs you more than it saves
+                        over five years.
+
+                        For most of what compliance does — third-party reviews,
+                        risk assessments, training updates, policy refreshes —
+                        we're not on the left side of this chart. We're on the right.
+                        That's not a failure. That's the work.
+
+                        The vendor pitch assumes you're processing fifty a day.
+                        At fifty a day, the chart says automate everything.
+                        At yearly or monthly, the chart says do it by hand.
+                        Most of us, most of the time, the chart says do it by hand.
+
+                        (Beat. Let the chart sit. Then advance.)
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>And the risks <span class="danger">aren't.</span></h2>
+                    <aside class="notes">
+                        The risks don't scale down with the volume.
+                        Even at small scale, two specific things keep me cautious.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>What if my <span class="accent">scoring matrix</span><br>isn't <span class="danger">comprehensive enough?</span></h2>
+                    <aside class="notes">
+                        First risk.
+                        The matrix is the lens through which the tool sees risk.
+                        Whatever isn't in the matrix is invisible to the tool.
+                        And I designed the matrix.
+                        So the tool's blind spots are my blind spots,
+                        amplified by the speed and authority of the tool.
+                        If I missed a category, the tool will keep missing it
+                        consistently and confidently.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Plus — risk assessment was <span class="accent">already</span> reductive.</h2>
+                    <p class="fragment">AI just compresses it <span class="danger">further.</span></p>
+                    <aside class="notes">
+                        Compressed form-problem beat.
+                        Risk assessment was a compression exercise
+                        long before AI.
+                        A messy, qualitative judgement squeezed
+                        into a score, a traffic light, a matrix cell.
+                        AI accepts the compression as given
+                        and optimises within it.
+                        What was a rough approximation
+                        becomes the ceiling on what risk assessment is.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>The form feels more <span class="danger">authoritative.</span></h2>
+                    <p class="fragment">Not more <span class="accent">accurate.</span></p>
+                    <aside class="notes">
+                        The landing line.
+                        Quantified. Scored. Coloured.
+                        The form is more legible than your gut.
+                        It is not more accurate.
+                        And once the score sits on your screen,
+                        that's where you start to defer.
+                        Suffolk experiment again, at higher stakes.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>So I keep <span class="accent">waiting.</span></h2>
+                    <aside class="notes">
+                        Honest landing.
+                        I keep watching this space.
+                        I keep imagining the version of the tool
+                        I would actually deploy.
+                        And then I find myself looking somewhere else entirely.
+                        Because the more interesting question
+                        isn't on the output side at all.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Here's where I think the real <span class="accent">alpha</span> is.</h2>
+                    <aside class="notes">
+                        The pivot.
+                        Slowly. This is the most original beat in Act 2.
+                        Risk assessment thinking flips inside out.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>People don't want to <span class="danger">fill in forms.</span></h2>
+                    <aside class="notes">
+                        Universal experience.
+                        Your colleagues fill in your risk forms because they have to.
+                        Their motivation is to finish, not to inform.
+                        The answers are short. Vague.
+                        Whatever's required to move on.
+                        You knew this. You've read those forms.
+                        And then you tried to score risk on the basis of them.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>What if AI helped them<br>write <span class="accent">better answers?</span></h2>
+                    <aside class="notes">
+                        The flip.
+                        Don't put AI on the scoring side.
+                        Put it on the writing side.
+                        The colleague drafts a thin answer.
+                        The AI prompts: what about this? Have you considered that?
+                        Can you give an example? When did this last happen?
+                        The colleague produces a fuller, more specific response.
+                        Without you having to be the one nagging.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>More detail.<br>Less friction.<br><span class="accent">Better data</span> going in.</h2>
+                    <aside class="notes">
+                        The promise of the reframe.
+                        You don't need a smarter scorer.
+                        You need richer source material.
+                        Help your colleagues help you.
+                        The tool becomes an interview partner,
+                        not a replacement for your judgement.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>AI on the <span class="accent">input</span> side.</h2>
+                    <p class="fragment">Not the <span class="danger">output</span> side.</p>
+                    <aside class="notes">
+                        The frame I want you to leave with.
+                        Most of the AI risk assessment story is
+                        AI replacing the human reader on the output side.
+                        That's where the failures concentrate.
+                        Move the tool to the input side
+                        and the failure modes change shape.
+                        Better answers from your colleagues.
+                        Your judgement still does the scoring.
+                        Your professional skill stays intact.
+                        That's the bet I'd actually take.
+                    </aside>
+                </section>
+
+            </section>
+
+            <!-- ==========================================
+                 COLUMN 10: ACT 2 — Synthesis and Bridge
+                 ========================================== -->
+            <section>
+
+                <section class="slide-statement">
+                    <h2>Three tools.</h2>
+                    <p class="fragment">All <span class="accent">useful.</span></p>
+                    <p class="fragment">All <span class="accent">imperfect.</span></p>
+                    <aside class="notes">
+                        Zoom out. Three tools.
+                        All of them do real work.
+                        None of them are vendor lies.
+                        All of them have edges.
+                        Your three will be different.
+                        The shape of the conversation is the same.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Notice the <span class="accent">pattern.</span></h2>
+                    <aside class="notes">
+                        Same questions kept showing up.
+                        Every scenario. Every team.
+                        The specifics change. The shape doesn't.
+                        Let me name two patterns —
+                        one about where you put the tool,
+                        one about what you ask of it.
+                    </aside>
+                </section>
+
+                <!-- ============================
+                     PART 1: WHERE you put the tool
+                     ============================ -->
+
+                <section class="slide-statement">
+                    <h2>First — where I <span class="accent">put</span> each tool.</h2>
+                    <aside class="notes">
+                        The placement pattern.
+                        In all three scenarios, I had a choice
+                        about where in the workflow the AI sits.
+                        That choice shapes almost everything
+                        that comes after.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Chatbot —<br>between employees<br>and <span class="accent">routine questions.</span></h2>
+                    <aside class="notes">
+                        Not between employees and their misconduct disclosures.
+                        Not between me and my hardest cases.
+                        Between employees and the stuff I was already
+                        answering the same way every week.
+                        That placement earns its keep
+                        and stays inside its scope.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Training — at the <span class="accent">drafting</span> stage.</h2>
+                    <p class="fragment">Not at the delivery stage.</p>
+                    <aside class="notes">
+                        The AI drafts the module, the images, the copy.
+                        I verify, I shape it, I make it mine,
+                        and I walk into the room to deliver it.
+                        The drafting is where the tool is strongest.
+                        The delivery is where my judgement still matters.
+                        Keep those separated.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Risk — helping colleagues<br><span class="accent">write their answers.</span></h2>
+                    <p class="fragment">Not scoring what they wrote.</p>
+                    <aside class="notes">
+                        The reframe.
+                        Put the tool on the input side of the form,
+                        not the output side.
+                        Help your colleagues say more.
+                        Score the richer input yourself.
+                        Same tool, different placement,
+                        radically different failure surface.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>In all three —<br>AI <span class="accent">amplifies.</span><br>Judgement stays <span class="accent">yours.</span></h2>
+                    <aside class="notes">
+                        The common pattern.
+                        In each case, the AI did the thing I didn't need to do myself —
+                        the patient answering, the first drafting, the form-prompting.
+                        In each case, the thing that needed my judgement
+                        was the thing I kept doing.
+                        That's not accidental. That's a design choice.
+                        And it's the lodestar framework working in practice.
+                        AI literacy told me what the tool could and couldn't do.
+                        Professional judgement told me where I had to stay.
+                        Both. Neither alone would have been enough.
+                        You make this choice every time you deploy one of these tools.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Where you put the tool —<br>that's a <span class="accent">choice</span> only you can make.</h2>
+                    <aside class="notes">
+                        The vendor doesn't know your workflow.
+                        The tool doesn't know your risk appetite.
+                        The fit between AI and the shape of your job
+                        is a design problem you own.
+                        Nobody else can solve it for you.
+                        This is the autonomy piece.
+                        This is where your professional judgement
+                        starts doing work that AI literacy alone can't do.
+                    </aside>
+                </section>
+
+                <!-- ============================
+                     PART 2: What to ask — the questions
+                     ============================ -->
+
+                <section class="slide-statement">
+                    <h2>And then — the <span class="accent">questions.</span></h2>
+                    <aside class="notes">
+                        Second pattern. Different from placement.
+                        For any tool, any time, I run the same checks.
+                        Not a form. A discipline.
+                        Six of them. They showed up in every scenario.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2><span class="accent">Validation.</span></h2>
+                    <p class="fragment">Who checks the output?<br>At what volume?<br>With what capacity?</p>
+                    <aside class="notes">
+                        Chatbot — who tests it, who reviews edge cases.
+                        Training — who verifies every slide against the real policy.
+                        Risk — the review paradox, made worse at scale.
+                        One question. Different scales.
+                        If you can't sustain the review,
+                        you can't sustain the tool.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2><span class="accent">Accuracy at scale.</span></h2>
+                    <p class="fragment">Production, not pilot.<br>At volume, errors <em>compound.</em></p>
+                    <aside class="notes">
+                        Act 1's pilot trap, across every scenario.
+                        The chatbot handles 95% on the happy path —
+                        the 5% concentrate where the tool is weakest.
+                        The training that looks right on review
+                        ships as wrong guidance at organisational scale.
+                        The risk tool's 1-in-10 sits exactly
+                        on the highest-stakes decisions.
+                        Ask the vendor for production accuracy,
+                        not demo accuracy.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2><span class="accent">Judgement erosion.</span></h2>
+                    <p class="fragment">Do you still know the material <span class="accent">cold?</span><br>Are you still interrogating?</p>
+                    <aside class="notes">
+                        Same question in every scenario.
+                        Can you still do the job the tool now does first?
+                        Because the day the tool gets it wrong,
+                        you need to know.
+                        The only way to know is to keep the muscle.
+                        Suffolk experiment — 79% to 65% when people stopped interrogating.
+                        The tool doesn't warn you when it's time to look up.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2><span class="accent">Boundaries.</span></h2>
+                    <p class="fragment">Where does the tool stop?<br>Where does <span class="accent">your</span> judgement take over?</p>
+                    <aside class="notes">
+                        The chatbot is not a reporting channel.
+                        The risk tool is not the final decision.
+                        Prompt injection is a boundary the tool can't hold —
+                        it cannot tell instructions from content.
+                        The whistleblower is a scope boundary —
+                        the right person avoids the tool for the right reason.
+                        You decide where the line sits.
+                        The tool doesn't get to draw it.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2><span class="accent">Fit.</span></h2>
+                    <p class="fragment">Does this sound like <span class="accent">you?</span><br>Does it match your compliance <span class="accent">values?</span></p>
+                    <aside class="notes">
+                        The training scenario surfaced this clearly.
+                        AI can produce anything.
+                        Whether what it produced looks like your function —
+                        that's your professional judgement.
+                        Not a quality question. A taste question.
+                        A values question.
+                        Excellence in compliance is partly a function
+                        of whether the outputs feel like you at your best.
+                        The tool can't tell you that. You can.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2><span class="accent">Cumulative load.</span></h2>
+                    <p class="fragment">Each tool is manageable <span class="accent">alone.</span></p>
+                    <p class="fragment">Together — the <span class="danger">always-on machine</span><br>from Act 1, wearing a different face.</p>
+                    <aside class="notes">
+                        The zoom-out question.
+                        One tool passes its own cost-benefit analysis.
+                        Three running together reshape what your team
+                        is expected to sustain.
+                        More output without more review capacity
+                        is how the gap lands on your people.
+                        You didn't mean to build the always-on machine.
+                        You built it one tool at a time.
+                    </aside>
+                </section>
+
+                <!-- ============================
+                     PART 3: The framework itself
+                     ============================ -->
+
+                <section class="slide-statement">
+                    <h2>Six questions.</h2>
+                    <p class="fragment">Every tool. Every time.</p>
+                    <aside class="notes">
+                        Validation. Accuracy at scale. Judgement erosion.
+                        Boundaries. Fit. Cumulative load.
+                        Not a compliance-specific framework.
+                        The shape of responsible AI use
+                        anywhere it matters.
+                        Six questions you can take home.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Act 1 named the <span class="danger">failure modes.</span></h2>
+                    <aside class="notes">
+                        The pilot trap. The Suffolk experiment. The always-on machine.
+                        Sycophancy. Automation bias. Persona prompting.
+                        Each one was an attack on one or both lodestars.
+                        AI literacy gap: you couldn't read the numbers, spot the trap, catch the confident wrong answer.
+                        Professional judgement erosion: your heuristics broke, your instincts got borrowed, you stopped asking the hard questions.
+                        Named, not fixed.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Act 2 turns them into <span class="accent">questions you can use.</span></h2>
+                    <aside class="notes">
+                        The pilot trap became accuracy at scale.
+                        The Suffolk experiment became judgement erosion.
+                        The always-on machine became cumulative load.
+                        Sycophancy and persona prompting taught us fit.
+                        Automation bias ties them all together.
+                        And the six questions are how you keep both lodestars working —
+                        AI literacy (accuracy, validation) and professional judgement (erosion, boundaries, fit).
+                        Not a checklist. A discipline.
+                        The tools change. The discipline holds.
+                    </aside>
+                </section>
+
+                <!-- ============================
+                     PART 4: Autonomy + bridge
+                     ============================ -->
+
+                <section class="slide-statement">
+                    <h2>The tools <span class="accent">exist.</span></h2>
+                    <aside class="notes">
+                        Energy starts to rise here. These four slides build toward the question that opens Act 3.
+                        "The tools exist." Not someday. Now.
+                        You don't have to wait for the vendor roadmap.
+                        You don't have to be a developer.
+                        A weekend's work puts a chatbot in production.
+                        An afternoon puts a training module on screen.
+                        A tool that used to need a studio now needs you and a subscription.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Accessible enough that you <span class="accent">can</span> do this right.</h2>
+                    <aside class="notes">
+                        Build on the previous slide. Stay in this register — conviction, not lecture.
+                        The tools aren't the barrier anymore.
+                        The discipline is learnable. The questions are transferable. The placements are yours.
+                        Everything you need to do this well is within reach of a two-person team.
+                        This is the autonomy argument. Let it land before moving.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Not doing it well — that's a <span class="accent">choice.</span></h2>
+                    <aside class="notes">
+                        This is the pivot before the pivot. Slight edge in the voice here.
+                        Not accusatory — honest.
+                        The tools exist. You can do this right.
+                        Which means: not doing it right is a choice.
+                        Not fate. Not a vendor failing. Not "we're still figuring it out."
+                        A decision made one small step at a time:
+                        where to put the tool, which questions to skip, what to ship without checking.
+                        That's professional autonomy. That's also professional responsibility.
+                        Then move into the bridge question — don't pause, let it flow straight through.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>If you can build something <span class="accent">this good</span>…</h2>
+                    <aside class="notes">
+                        Read these two slides as a single question — one half each.
+                        "If you can build something this good…" — no pause. Click straight through.
+                        Then land hard on the question.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>…what does it mean when you <span class="danger">don't?</span></h2>
+                    <aside class="notes">
+                        "…what does it mean when you don't?"
+                        Hard stop after this. Full silence. Count to three if you need to.
+                        This is the question Act 3 answers.
+                        Let the audience sit with it. Then advance to Act 3.
+                    </aside>
+                </section>
+
+            </section>
+
+            <!-- ==========================================
+                 COLUMN 11: ACT 3 — Three Decisions
+                 ========================================== -->
+            <section>
+
+                <!-- Transition into Act 3 -->
+                <section class="slide-statement">
+                    <h2>This is the <span class="accent">last part.</span></h2>
+                    <aside class="notes">
+                        Slow down. The blockbuster is over.
+                        Let the room settle.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>What keeps me up at night<br>about <span class="accent">AI.</span></h2>
+                    <aside class="notes">
+                        Personal register. Not research, not data.
+                        This is the values argument.
+                        The thing nobody says from a stage.
+                    </aside>
+                </section>
+
+                <!-- ============================
+                     PART 1: Eyes Closed, Eyes Open
+                     ============================ -->
+
+                <!-- Jingna Zhang's work in the wild — establishing her stature -->
+                <section data-background-image="assets/jingna_caribbean.jpg" data-background-size="contain" data-background-color="#000">
+                    <div style="position: absolute; bottom: 40px; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.82)); padding: 2em 2.5em 1.2em; pointer-events: none;">
+                        <p style="margin: 0 0 0.2em; font-size: 0.55em; color: rgba(255,255,255,0.65); font-family: 'Concourse OT 3 Tab', sans-serif; text-transform: uppercase; letter-spacing: 0.12em;">World-renowned fashion photographer</p>
+                        <p style="margin: 0; font-size: 1.1em; color: #fff; font-family: 'Concourse OT 4 Regular', sans-serif;">Zhang Jingna — <span style="color: var(--accent);">@zemotion</span></p>
+                        <p style="margin: 0.3em 0 0; font-size: 0.5em; color: rgba(255,255,255,0.55); font-family: 'Concourse OT 3 Book', sans-serif;">A distinctive style I've followed since her DeviantArt days</p>
+                    </div>
+                    <aside class="notes">
+                        I saw this on a cruise ship.
+                        Hanging on a gallery wall, the kind they put up
+                        in the corridors between the lounges.
+                        Singaporean photographer. Jingna Zhang.
+                        Her work travels — the kind of artist whose pieces
+                        get picked for places like that.
+                        Her imagery is unmistakable.
+                        High fantasy. Dark drama.
+                        Flowers and silk, frozen faces, deep blacks.
+                        You don't mistake it for anyone else's.
+                        That's the work I want you to look at.
+                        Then I want you to look at what someone did to it.
+                    </aside>
+                </section>
+
+                <!-- Zhang comparison image — full bleed, no text -->
+                <section data-background-image="assets/zhang-comparison.webp" data-background-size="contain" data-background-color="#000">
+                    <aside class="notes">
+                        In 2025 someone ran one of her portraits through OpenAI's image model.
+                        On the left: her original. Eyes closed.
+                        On the right: the AI recreation. Same colours, same composition,
+                        same petal headpiece, same red lip.
+                        Same — except the eyes are open.
+                        And you can see the prompt that did it:
+                        "Make her eyes open. Make the image very similar."
+                        Pause. Let the audience look.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Eyes <span class="accent">closed.</span></h2>
+                    <p class="fragment">Vulnerability. Interiority. A held breath.</p>
+                    <aside class="notes">
+                        Zhang chose this. The closed eyes are the photograph.
+                        Not a setting. Not a default.
+                        A decision the artist made.
+                        That choice IS the work.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Eyes <span class="danger">open.</span></h2>
+                    <p class="fragment">Confrontation. Presence. A different photograph.</p>
+                    <aside class="notes">
+                        The AI version. Same image, totally different work.
+                        Open eyes carry a different feeling.
+                        Not better. Not worse. Different.
+                        Someone typed four words: "Make her eyes open."
+                        That was a decision. The AI gave effect to it.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>What's the <span class="danger">big deal?</span></h2>
+                    <aside class="notes">
+                        Let the question hang. Don't answer it yet.
+                        The audience might feel it too — it's a good likeness,
+                        the eyes look natural. What exactly is the problem here?
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2><span class="accent">Somebody</span> decided to rip zemotion off<br>by changing her work and her style.</h2>
+                    <aside class="notes">
+                        That's the deal. That's what happened.
+                        Not a technical operation. A decision.
+                        Someone chose to take Zhang's image, her composition,
+                        her style — and alter it without her consent.
+                        The AI didn't rip her off. The person did.
+                        The AI gave effect to that decision.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Deciding isn't something AI<br>does <span class="danger">badly.</span></h2>
+                    <p class="fragment">It's something AI <span class="accent">doesn't do.</span></p>
+                    <aside class="notes">
+                        This is the sentence Act 3 is built on.
+                        AI resolves probabilities. It produces outputs.
+                        It does not decide what the work should be.
+                        That's not a deficiency to be fixed.
+                        That's the shape of the technology.
+                        And that gap — the one only you can fill — is professional judgement.
+                        The second lodestar. Not under attack here. Required.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>We are in <span class="accent">control</span> of AI.</h2>
+                    <aside class="notes">
+                        This is the reframe after Act 1.
+                        Act 1 showed what happens when that control slips.
+                        Act 3 is about exercising it deliberately.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>AI gives effect to the<br>decisions <span class="accent">we make.</span></h2>
+                    <aside class="notes">
+                        The chatbot gives effect to how you designed it.
+                        The risk tool gives effect to what you decided counts as risk.
+                        The training programme gives effect to the culture you're building.
+                        Every one of those is a decision you made — or didn't make.
+                        Defaults are decisions too.
+                    </aside>
+                </section>
+
+                <!-- ============================
+                     PART 2: Three Decisions
+                     ============================ -->
+
+                <section class="slide-statement">
+                    <h2>So — about <span class="accent">that</span> chatbot.</h2>
+                    <aside class="notes">
+                        The callback. The one I built.
+                        The one we already talked about.
+                        I told you no sane whistleblower was going to use it.
+                        That's the floor.
+                        Once the floor is set, you still have decisions to make.
+                        Three of them.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Two decisions.<br>Both are <span class="accent">yours.</span></h2>
+                    <aside class="notes">
+                        Setting up the structure.
+                        Both are values choices.
+                        One of them gets talked about.
+                        The other is the one nobody names.
+                    </aside>
+                </section>
+
+                <!-- DECISION 1: Do well -->
+                <section class="slide-statement">
+                    <h2><span class="accent">One.</span> Do well.</h2>
+                    <aside class="notes">
+                        The harder decision. The one that takes design.
+                        Stop at the floor and you've prevented harm.
+                        You haven't built anything.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>The whistleblower who'd <span class="danger">never</span> email me…</h2>
+                    <p class="fragment">…might float a question to a chatbot at <span class="accent">11pm.</span></p>
+                    <aside class="notes">
+                        Lower stakes. Anonymous-feeling.
+                        Available when I'm not.
+                        That's a moment of contact my team would otherwise never get.
+                        The chatbot still isn't a reporting channel —
+                        we said that already. Floor still holds.
+                        But it might be a doorway.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Can the chatbot recognise<br>the question <span class="accent">underneath</span><br>the question?</h2>
+                    <aside class="notes">
+                        This is the design problem.
+                        The employee asks something specific.
+                        Underneath is something bigger.
+                        The chatbot needs to notice — and route.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>And hand the person off to a human<br>so it feels like <span class="accent">welcome.</span></h2>
+                    <p class="fragment">Not <span class="danger">"you've been escalated."</span></p>
+                    <p class="fragment">Not <span class="danger">"please email this address."</span></p>
+                    <p class="fragment">Something that <span class="accent">preserves the courage</span><br>it took to reach out at all.</p>
+                    <aside class="notes">
+                        The workflow design that earns the name.
+                        Hold three things at once:
+                        what the chatbot can do well,
+                        what humans must do,
+                        and what the handoff itself needs to feel like
+                        to the person on the other end.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>There's no setting in the<br>vendor's <span class="danger">admin panel</span> for this.</h2>
+                    <aside class="notes">
+                        That's the giveaway.
+                        If you could buy it, somebody would have sold it to you.
+                        It requires holding the organisation's values
+                        in one hand and the tool's capabilities in the other.
+                        That's professional judgement expressed as system design.
+                        (Annette's session earlier today — psychological safety isn't
+                        a feature you bolt onto a chat widget.
+                        It's a property of how the whole disclosure infrastructure is shaped.
+                        Use the callback if it lands.)
+                    </aside>
+                </section>
+
+                <!-- DECISION 2: Don't deploy at all -->
+                <section class="slide-statement">
+                    <h2><span class="accent">Two.</span> Don't deploy at all.</h2>
+                    <aside class="notes">
+                        The decision the industry doesn't sell.
+                        For a lot of compliance functions, it's the right one.
+                        Slow delivery on this slide.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>A chatbot intake assumes the people you serve<br>will <span class="accent">use</span> it.</h2>
+                    <p class="fragment">And <span class="accent">trust</span> it.</p>
+                    <aside class="notes">
+                        Two assumptions. Neither is automatic.
+                        Workforce skews older.
+                        Culture is high-touch, face-to-face.
+                        Employees already distrust Compliance because the last training felt like theatre.
+                        Then the chatbot front door doesn't widen access.
+                        It signals industrialisation of a conversation that needs the opposite.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Somebody keeps the index <span class="accent">current.</span></h2>
+                    <p class="fragment">Somebody monitors the logs.</p>
+                    <p class="fragment">Somebody owns the incident<br>when an employee acts on a <span class="danger">hallucinated</span> answer.</p>
+                    <aside class="notes">
+                        Maintenance burden. The line item nobody costs in.
+                        For a team of three, this is labour
+                        competing with everything else you should be doing.
+                        Act 2 called it validation overhead at launch.
+                        This is validation overhead forever.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>The always-on machine<br>doesn't only whisper at your <span class="accent">colleagues.</span></h2>
+                    <p class="fragment">It whispers at <span class="danger">you.</span></p>
+                    <aside class="notes">
+                        Callback to Act 1.
+                        A chatbot you maintain
+                        is a system that follows you into your weekends.
+                        That cost belongs in the calculus.
+                        Not as "we'll figure it out later."
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>When the maths doesn't add up —</h2>
+                    <p class="fragment">The defensible answer is <span class="accent">no chatbot.</span></p>
+                    <aside class="notes">
+                        Not because you're behind the curve.
+                        Because you've actually done the thinking.
+                        And it landed somewhere
+                        the vendor doesn't have a SKU for.
+                    </aside>
+                </section>
+
+                <!-- The thread lands -->
+                <section class="slide-statement">
+                    <h2>Both are <span class="accent">decisions.</span></h2>
+                    <aside class="notes">
+                        The lift-up.
+                        Do well. Don't deploy at all.
+                        Two different shapes.
+                        One thing in common — somebody made each one.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Only <span class="danger">one</span> happens by default.</h2>
+                    <p class="fragment">When you let the vendor decide.</p>
+                    <p class="fragment">Or the conference circuit.</p>
+                    <p class="fragment">Or the FOMO.</p>
+                    <aside class="notes">
+                        The default isn't no decision.
+                        The default is somebody else's decision.
+                        Wearing your name.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>The defensible "no"<br>is also a <span class="accent">workflow design.</span></h2>
+                    <aside class="notes">
+                        On a small team, often the more professional answer.
+                        It looks like saying no.
+                        It feels like saying yes —
+                        to your team's capacity,
+                        to your culture's actual shape,
+                        to the conversations that need to stay human.
+                    </aside>
+                </section>
+
+                <!-- ============================
+                     PART 3: The Values Argument
+                     ============================ -->
+
+                <section class="slide-statement">
+                    <h2>For most professionals,<br>this is a quality question.</h2>
+                    <p class="fragment">For <span class="accent">compliance</span> —<br>it's also an <span class="accent">ethical</span> one.</p>
+                    <aside class="notes">
+                        The compliance-specific weight.
+                        Compliance isn't just a function that does its own work well.
+                        It's the function that holds the organisation
+                        to its stated values.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>AI <span class="accent">amplifies</span> this.</h2>
+                    <aside class="notes">
+                        AI will draft the policies.
+                        Generate the training. Answer the questions. Score the risks.
+                        The question of WHAT VALUES those outputs embody
+                        becomes sharper, not softer.
+                        The AI produces what you configure it to produce.
+                        It will train your employees in the culture
+                        you embedded in your prompts —
+                        whether you noticed embedding it or not.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>AI removes the excuse<br>that you were <span class="danger">too busy</span><br>to think carefully about it.</h2>
+                    <aside class="notes">
+                        The function that decides what values the training instils,
+                        what the policy actually requires,
+                        what risk is genuinely acceptable —
+                        that's compliance.
+                        It always was.
+                        AI just removed the cover.
+                    </aside>
+                </section>
+
+                <!-- The slop / excellence pair -->
+                <section class="slide-statement">
+                    <h2>The slop is <span class="danger">yours.</span></h2>
+                    <aside class="notes">
+                        Not accusatory. Same logic, both directions.
+                        If your AI-generated training misrepresents the policy —
+                        you shipped that.
+                        If your chatbot gives sycophantic non-answers
+                        when people need real guidance —
+                        you built that.
+                        If your risk scores have replaced judgement
+                        with the appearance of precision —
+                        you deployed that.
+                        Pause. Let it sit.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>The excellence is <span class="accent">yours.</span></h2>
+                    <aside class="notes">
+                        Same logic, other direction.
+                        If your training program develops genuine ethical understanding —
+                        you designed that.
+                        If your chatbot knows its limits and routes the right things
+                        to the right people —
+                        you drew those boundaries.
+                        If your risk process gives AI the volume work
+                        and your team the judgement work —
+                        you structured that.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>When AI can help you do <span class="accent">excellent</span> work,</h2>
+                    <p class="fragment">choosing mediocrity becomes<br>a professional and ethical <span class="danger">choice.</span></p>
+                    <aside class="notes">
+                        That's the sentence. The whole talk in one line.
+                        AI literacy is what lets you tell "excellent" from "looks like excellent."
+                        Professional judgement is what makes you choose.
+                        Both lodestars. One sentence.
+                        Let it land. Don't qualify it. Don't soften it.
+                    </aside>
+                </section>
+
+            </section>
+
+            <!-- ==========================================
+                 COLUMN 12: CLOSING ARGUMENT
+                 ========================================== -->
+            <section>
+
+                <!-- Framework callback -->
+                <section class="slide-framework">
+                    <h2 class="centered">Two stars.</h2>
+                    <div class="framework-content">
+                        <div class="pillar">
+                            <h3 class="gold">★</h3>
+                            <h3>Professional<br>Judgement</h3>
+                        </div>
+                        <div class="pillar">
+                            <h3 class="gold">★</h3>
+                            <h3>AI<br>Literacy</h3>
+                        </div>
+                    </div>
+                    <p class="centered fragment"><span class="accent">You need both.</span></p>
+                    <aside class="notes">
+                        The two lodestars. Back where we started.
+                        You've been navigating by these for the last hour —
+                        even when they weren't named on the slide.
+                        AI Literacy: the coin flip, the pilot trap, the non-linear scale.
+                        Knowing how the tool works so it can't surprise you.
+                        Professional Judgement: the heuristics, the decisions, the values.
+                        The thing that cannot be delegated because it requires a person.
+                        Act 1 showed both under attack.
+                        Act 2 showed what it looks like to use both deliberately.
+                        Act 3 showed why output quality is a values question —
+                        and why both lodestars are what that question demands.
+                        Pause on this. Then move to the close.
+                    </aside>
+                </section>
+
+                <!-- Closing-slot acknowledgment -->
+                <section class="slide-statement">
+                    <h2>You stayed.</h2>
+                    <p class="fragment">You take this seriously.</p>
+                    <aside class="notes">
+                        Voice comes down here. This is the quiet opening of the close.
+                        After the lively Act 3 arguments, let the energy settle.
+                        Look at the room. Mean it.
+                        "You stayed." One beat. Then the fragment: "You take this seriously."
+                        Don't over-deliver it. The audience will feel condescended to if you milk it.
+                        Simple, direct, genuine. Then move.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>The ask isn't <span class="danger">"go learn AI."</span></h2>
+                    <p class="fragment">You've already been told that today.</p>
+                    <aside class="notes">
+                        Slight wry edge. The audience has heard "go learn AI" multiple times today.
+                        You're the last session. You get to name that.
+                        "You've already been told that today." — let it land. They'll recognise it.
+                        Then: "The ask is simpler." Move to the next slide without pause.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Remember what you're <span class="accent">already doing.</span></h2>
+                    <aside class="notes">
+                        The decisions are still there.
+                        In every review. Every policy.
+                        Every piece of training you send out.
+                        AI doesn't change that.
+                        It just changes how easy it is to produce something
+                        that looks like the decision was made when it wasn't.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Stay in the decisions.</h2>
+                    <p class="fragment">Even when it's harder.</p>
+                    <p class="fragment">Especially when it's harder.</p>
+                    <aside class="notes">
+                        This is the challenge — but it comes from alongside, not from above.
+                        You're a compliance professional in this room too.
+                        Speak from that place. Conviction, not prescription.
+                        Let the two fragments land separately — click, pause, click.
+                        "Even when it's harder." Beat. "Especially when it's harder."
+                        Then let the energy start to build for the volume sequence.
+                    </aside>
+                </section>
+
+                <!-- The volume beat — energy lifts here -->
+                <section class="slide-statement">
+                    <h2>AI didn't <span class="danger">reduce</span> the decisions.</h2>
+                    <p class="fragment"><span class="accent">It multiplied them.</span></p>
+                    <aside class="notes">
+                        Energy rises here. Not loud — more intense.
+                        "AI didn't reduce the decisions." Pause. Then click: "It multiplied them."
+                        Say it like you mean it. Because you do — and the room is about to feel it.
+                        Every workflow, every policy, every tool, every boundary,
+                        every "do we deploy this?" — what used to be one yes/no is now a tree.
+                        Then move straight into "Many."
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Many.</h2>
+                    <p class="fragment">Many.</p>
+                    <p class="fragment"><span class="accent">Many.</span></p>
+                    <aside class="notes">
+                        Three beats. Spoken, not just clicked — say each one aloud.
+                        "Many." [click] "Many." [click] "Many."
+                        Each one heavier than the last. Let the third one sit.
+                        The volume is already in their week. They know it.
+                        You're just naming what they've been feeling.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>You can't escape the volume by <span class="accent">automating it.</span></h2>
+                    <p class="fragment">Automating is itself a decision.</p>
+                    <aside class="notes">
+                        Click the fragment quickly — no gap between heading and "Automating is itself a decision."
+                        Don't let it feel like relief. It isn't.
+                        If it isn't you making the decision, it's the vendor. Or the default.
+                        Or the path of least resistance.
+                        Then pause — a real pause — before "Someone always decides."
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Someone <span class="accent">always</span> decides.</h2>
+                    <p class="fragment">The only question is whether<br>you're <span class="accent">awake</span> when it happens.</p>
+                    <aside class="notes">
+                        Peak of the closing arc.
+                        "Someone always decides." Strong. Land it.
+                        Then click the fragment: "The only question is whether you're awake when it happens."
+                        Pause. Let it settle.
+                        Now drop: voice lowers, pace slows. The energy peak is done.
+                        The next slide is the title. Move into it quietly.
+                    </aside>
+                </section>
+
+                <!-- Title payoff — quiet drop -->
+                <section class="slide-statement">
+                    <h2>What AI demands of compliance professionals.</h2>
+                    <aside class="notes">
+                        The title returned. This is the quiet drop.
+                        Voice is soft. Pace is slow.
+                        Read it as a statement, not a question.
+                        "What AI demands of compliance professionals."
+                        Then let it sit. A few seconds.
+                        Not technical proficiency. Not adoption speed. Not a prompt formula.
+                        The audience knows what's coming. Let them arrive at it with you.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>Because AI itself <span class="danger">cannot</span> decide —</h2>
+                    <p class="fragment"><span class="accent">you do.</span></p>
+                    <aside class="notes">
+                        "Because AI itself cannot decide —" pause — click — "you do."
+                        These two words should be the quietest thing in the whole talk.
+                        Intentionally. Continuously. Even when it's easier to let the output speak for itself.
+                        Then move immediately to the landing.
+                    </aside>
+                </section>
+
+                <section class="slide-statement">
+                    <h2>That's not a new demand.</h2>
+                    <p class="fragment">It's the <span class="accent">oldest</span> one compliance has ever had.</p>
+                    <p class="fragment">AI just made it impossible to <span class="accent">ignore.</span></p>
+                    <aside class="notes">
+                        The truthful landing. Still quiet.
+                        "That's not a new demand." Let it land. Click.
+                        "It's the oldest one compliance has ever had." Let it land. Click.
+                        "AI just made it impossible to ignore."
+                        Don't rush these. Three separate moments.
+                        This is the talk in three sentences. The audience came for this —
+                        even if they didn't know it when they walked in.
+                    </aside>
+                </section>
+
+                <!-- Final slide -->
+                <section class="slide-title">
+                    <h1>The discussion we're <span class="accent">not</span> having.</h1>
+                    <p class="subtitle">Now we are.</p>
+                    <p>Ang Hou Fu</p>
+                    <p class="small dim">alt-counsel.com</p>
+                    <aside class="notes">
+                        Hold this slide. Don't click away from it.
+                        If there's a Q&A: "I'll leave it there — happy to take questions."
+                        If it ends here: look at the room for a moment, then: "Thank you."
+                        The subtitle — "Now we are." — is the last thing they read.
+                        Let that be the last thing. Don't fill the silence with more words.
+                    </aside>
+                </section>
+
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Reveal.js -->
+    <script src="vendor/reveal/dist/reveal.js"></script>
+    <script src="vendor/reveal/plugin/notes/notes.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            history: true,
+            transition: 'fade',
+            transitionSpeed: 'fast',
+            backgroundTransition: 'fade',
+            center: true,
+            overview: true,
+            width: 1920,
+            height: 1080,
+            margin: 0.1,
+            plugins: [ RevealNotes ]
+        });
+    </script>
+</body>
+</html>
